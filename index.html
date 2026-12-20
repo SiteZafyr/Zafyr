@@ -3042,38 +3042,70 @@
       <section id="page-bate-ponto" class="page hidden">
         <div class="panel">
           <div class="panel-header">
-            <h3>⏱️ Bate-ponto</h3>
+            <h3>⏱️ Bate-ponto por código de barras</h3>
           </div>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
-            O ponto é da <strong>sua conta</strong>. Para registrar a <strong>entrada</strong>, é obrigatório tirar uma <strong>selfie</strong>.
-            Data e hora entram sozinhas no momento da confirmação.
+            Cada funcionário cadastrado no <strong>RH</strong> tem um <strong>código de barras</strong> e uma <strong>foto</strong>.
+            Escaneie ou digite o código: o ponto é <strong>registrado automaticamente</strong> (entrada se estiver livre, saída se já estiver aberto).
+            Aparece uma confirmação por <strong>5 segundos</strong> com os dados de quem bateu o ponto.
           </p>
-          <div id="bate-ponto-usuario-box" style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;margin-bottom:1rem;padding:0.75rem 1rem;background:#f0f4ff;border:1px solid #d4dcf0;border-radius:12px;max-width:520px;">
-            <span style="font-size:1.35rem;">👤</span>
-            <div>
-              <div style="font-weight:750;color:var(--primary-dark);" id="bate-ponto-nome-usuario">—</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);" id="bate-ponto-papel-usuario">—</div>
+
+          <div style="background:#f0f4ff;border:1px solid #d4dcf0;border-radius:14px;padding:1rem 1.05rem;margin-bottom:1rem;max-width:560px;">
+            <label style="font-size:0.74rem;font-weight:650;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.02em;display:block;margin-bottom:0.35rem;">Código de barras do funcionário</label>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="bate-ponto-barcode-input" placeholder="Escaneie ou digite e pressione Enter" autocomplete="off" style="flex:1;min-width:180px;padding:0.7rem 0.9rem;border:1.5px solid var(--border);border-radius:11px;font-size:1rem;font-family:ui-monospace,monospace;" onkeydown="if(event.key==='Enter'){event.preventDefault();buscarFuncionarioBatePontoPorCodigo();}" />
+              <button type="button" class="btn btn-primary" onclick="buscarFuncionarioBatePontoPorCodigo()">🔎 Buscar</button>
+              <button type="button" class="btn btn-secondary" onclick="abrirScannerBarcode('bate-ponto')">📷 Câmera</button>
+            </div>
+            <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.4rem;display:block;">Leitores USB de código de barras funcionam neste campo (digitam e dão Enter).</small>
+          </div>
+
+          <!-- Confirmação automática do ponto (5s) -->
+          <div id="bate-ponto-auto-feedback" class="hidden" style="max-width:560px;margin-bottom:1rem;border-radius:16px;padding:1.15rem 1.2rem;box-shadow:0 8px 28px rgba(26,37,68,0.12);border:2px solid transparent;">
+            <div style="display:flex;gap:0.9rem;align-items:center;flex-wrap:wrap;">
+              <img id="bate-ponto-auto-foto" alt="Foto" style="width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #fff;background:#eef0f6;box-shadow:0 4px 14px rgba(0,0,0,0.12);" />
+              <div style="flex:1;min-width:160px;">
+                <div id="bate-ponto-auto-titulo" style="font-size:1.05rem;font-weight:800;letter-spacing:-0.02em;margin-bottom:0.2rem;">—</div>
+                <div id="bate-ponto-auto-nome" style="font-size:1.35rem;font-weight:800;color:var(--primary-dark);letter-spacing:-0.02em;">—</div>
+                <div id="bate-ponto-auto-cargo" style="font-size:0.9rem;color:var(--text-muted);margin-top:0.15rem;">—</div>
+                <div id="bate-ponto-auto-detalhe" style="font-size:0.95rem;font-weight:650;margin-top:0.45rem;line-height:1.45;">—</div>
+                <div id="bate-ponto-auto-timer" style="font-size:0.78rem;color:var(--text-muted);margin-top:0.55rem;">Fecha em 5 s…</div>
+              </div>
             </div>
           </div>
-          <div id="bate-ponto-status-box" style="background:#f8f9fc;border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;margin-bottom:1rem;max-width:520px;">
-            <p style="color:var(--text-muted);font-size:0.9rem;">Carregando…</p>
+
+          <div id="bate-ponto-func-card" class="hidden" style="max-width:560px;margin-bottom:1rem;border:1.5px solid var(--border);border-radius:16px;padding:1rem 1.1rem;background:#fff;box-shadow:0 4px 18px rgba(26,37,68,0.06);">
+            <div style="display:flex;gap:0.9rem;align-items:center;flex-wrap:wrap;">
+              <img id="bate-ponto-func-foto" alt="Foto" style="width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid var(--primary-light);background:#eef0f6;" />
+              <div style="flex:1;min-width:140px;">
+                <div style="font-size:0.72rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Funcionário identificado</div>
+                <div id="bate-ponto-func-nome" style="font-size:1.25rem;font-weight:800;color:var(--primary-dark);letter-spacing:-0.02em;">—</div>
+                <div id="bate-ponto-func-cargo" style="font-size:0.88rem;color:var(--text-muted);margin-top:0.15rem;">—</div>
+                <div id="bate-ponto-func-codigo" style="font-size:0.78rem;font-family:ui-monospace,monospace;color:var(--text-muted);margin-top:0.25rem;"></div>
+              </div>
+            </div>
+            <div id="bate-ponto-status-box" style="background:#f8f9fc;border:1px solid var(--border);border-radius:12px;padding:0.85rem 0.95rem;margin-top:0.85rem;"></div>
+            <div class="btn-group" style="flex-wrap:wrap;gap:0.55rem;margin-top:0.85rem;">
+              <button type="button" class="btn btn-success" id="btn-registrar-entrada" onclick="registrarEntradaBatePontoFuncionario()" style="min-width:160px;padding:0.8rem 1.1rem;">✅ Registrar entrada</button>
+              <button type="button" class="btn btn-warning" id="btn-fechar-ponto" onclick="fecharPontoBatePontoFuncionario()" style="min-width:160px;padding:0.8rem 1.1rem;display:none;">🏁 Fechar ponto (saída)</button>
+              <button type="button" class="btn btn-secondary" onclick="limparSelecaoBatePonto()">Limpar</button>
+            </div>
           </div>
-          <div class="btn-group" style="flex-wrap:wrap;gap:0.55rem;margin-bottom:1.25rem;">
-            <button type="button" class="btn btn-success" id="btn-registrar-entrada" onclick="abrirModalSelfiePonto()" style="min-width:180px;padding:0.85rem 1.2rem;font-size:1rem;">
-              📷 Selfie e registrar entrada
-            </button>
-            <button type="button" class="btn btn-warning" id="btn-fechar-ponto" onclick="fecharPontoBatePonto()" style="min-width:180px;padding:0.85rem 1.2rem;font-size:1rem;display:none;">
-              🏁 Fechar ponto (saída)
-            </button>
+
+          <div id="bate-ponto-vazio-hint" style="max-width:560px;padding:1rem;border:1px dashed var(--border);border-radius:14px;color:var(--text-muted);font-size:0.88rem;line-height:1.5;margin-bottom:1rem;">
+            Aguardando leitura do código de barras do funcionário…
           </div>
+
           <div class="panel-header" style="border-top:1px solid var(--border);padding-top:1rem;margin-top:0.5rem;">
-            <h3 style="font-size:0.98rem;">Seus registros de hoje</h3>
+            <h3 style="font-size:0.98rem;">Registros de hoje (todos)</h3>
+            <button type="button" class="btn btn-sm btn-secondary" onclick="atualizarPainelBatePonto()">🔄 Atualizar</button>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Selfie</th>
+                  <th>Foto</th>
+                  <th>Funcionário</th>
                   <th>Entrada</th>
                   <th>Saída</th>
                   <th>Duração</th>
@@ -4290,6 +4322,34 @@
             <input type="text" id="func-pix" placeholder="PIX ou banco/agência/conta" />
           </div>
           <div class="form-group" style="grid-column:1/-1;">
+            <label>Foto do funcionário (aparecerá no bate-ponto)</label>
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;align-items:center;">
+              <img id="func-foto-preview" alt="Foto" style="width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid var(--border);background:#f0f2f7;display:none;" />
+              <div style="flex:1;min-width:160px;">
+                <input type="file" id="func-foto" accept="image/*" onchange="previewFotoFuncionario(event)" style="font-size:0.84rem;" />
+                <input type="hidden" id="func-foto-data" />
+                <div class="btn-group" style="margin-top:0.35rem;">
+                  <button type="button" class="btn btn-sm btn-secondary" onclick="limparFotoFuncionario()">Remover foto</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Código de barras do ponto *</label>
+            <div style="display:flex;gap:0.45rem;flex-wrap:wrap;align-items:center;">
+              <input type="text" id="func-barcode" placeholder="Gerado automaticamente ou digite" style="flex:1;min-width:160px;font-family:ui-monospace,monospace;letter-spacing:0.03em;" oninput="desenharBarcodeFuncionario()" />
+              <button type="button" class="btn btn-secondary btn-sm" onclick="gerarCodigoBarrasFuncionario()">🔄 Gerar</button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="imprimirBarcodeFuncionario()">🖨️ Imprimir</button>
+            </div>
+            <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.3rem;display:block;line-height:1.4;">
+              Cada funcionário precisa de um código único. No bate-ponto, basta escanear ou digitar este código — o sistema mostra o nome e a foto.
+            </small>
+            <div id="func-barcode-wrap" style="margin-top:0.65rem;padding:0.75rem;background:#f8f9fc;border:1px solid var(--border);border-radius:12px;text-align:center;">
+              <svg id="func-barcode-svg" style="max-width:100%;height:auto;"></svg>
+              <div id="func-barcode-vazio" style="color:var(--text-muted);font-size:0.84rem;">Gere ou informe um código para ver o código de barras.</div>
+            </div>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
             <label>Observações</label>
             <textarea id="func-obs" rows="2" placeholder="Anotações do RH..."></textarea>
           </div>
@@ -5393,6 +5453,14 @@
       if (_barcodeScanCtx === 'movimentacao') {
         fecharScannerBarcode();
         aplicarCodigoBarrasNaMovimentacao(c);
+        return;
+      }
+      if (_barcodeScanCtx === 'bate-ponto') {
+        fecharScannerBarcode();
+        const inp = document.getElementById('bate-ponto-barcode-input');
+        if (inp) inp.value = c;
+        aplicarCodigoBarrasNoBatePonto(c);
+        return;
       }
     }
 
@@ -5543,7 +5611,9 @@
           ? '📷 Ler código (cadastro)'
           : (_barcodeScanCtx === 'movimentacao'
             ? '📷 Ler código (movimentação)'
-            : '📷 Ler código (venda)');
+            : (_barcodeScanCtx === 'bate-ponto'
+              ? '📷 Ler código do funcionário (ponto)'
+              : '📷 Ler código (venda)'));
       }
       if (overlay) overlay.classList.add('show');
       setBarcodeScannerStatus('Pedindo acesso à câmera…');
@@ -14561,13 +14631,14 @@ function cancelarVendaPendente(id) {
       const podeEx = podeExcluirModulo('rh');
       tbody.innerHTML = lista.map(f => `
         <tr>
-          <td><strong>${escaparHtmlSimples(f.nome || '—')}</strong>${f.cpf ? '<br><small>' + escaparHtmlSimples(f.cpf) + '</small>' : ''}</td>
+          <td><strong>${escaparHtmlSimples(f.nome || '—')}</strong>${f.cpf ? '<br><small>' + escaparHtmlSimples(f.cpf) + '</small>' : ''}${f.codigoBarras ? '<br><small style="font-family:ui-monospace,monospace;color:var(--text-muted)">▦ ' + escaparHtmlSimples(f.codigoBarras) + '</small>' : '<br><small style="color:var(--warning)">Sem código de barras</small>'}</td>
           <td>${escaparHtmlSimples(f.cargo || '—')}${f.departamento ? '<br><small style="color:var(--text-muted)">' + escaparHtmlSimples(f.departamento) + '</small>' : ''}</td>
           <td>${escaparHtmlSimples(f.telefone || '—')}</td>
           <td>${f.dataAdmissao ? formatarData(f.dataAdmissao) : '—'}</td>
           <td>${formatarMoeda(f.salario || 0)}</td>
           <td><span class="status ${statusFuncClass(f.status)}">${statusFuncLabel(f.status)}</span></td>
           <td class="actions-cell">
+            ${f.codigoBarras ? '<button class="btn btn-sm btn-secondary" onclick="mostrarBarcodeFuncionario(\'' + f.id + '\')" title="Código de barras">▦</button>' : ''}
             ${podeEd ? '<button class="btn btn-sm btn-secondary" onclick="abrirModalFuncionario(\'' + f.id + '\')">✏️</button>' : ''}
             ${podeEx ? '<button class="btn btn-sm btn-danger" onclick="excluirFuncionario(\'' + f.id + '\')">🗑️</button>' : ''}
           </td>
@@ -14596,6 +14667,28 @@ function cancelarVendaPendente(id) {
       document.getElementById('func-status').value = f ? (f.status || 'ativo') : 'ativo';
       document.getElementById('func-pix').value = f ? (f.pix || '') : '';
       document.getElementById('func-obs').value = f ? (f.obs || '') : '';
+      const bcEl = document.getElementById('func-barcode');
+      if (bcEl) bcEl.value = f ? (f.codigoBarras || '') : '';
+      const fotoData = document.getElementById('func-foto-data');
+      const fotoPrev = document.getElementById('func-foto-preview');
+      const fotoFile = document.getElementById('func-foto');
+      if (fotoFile) fotoFile.value = '';
+      const foto = f ? (f.foto || '') : '';
+      if (fotoData) fotoData.value = foto || '';
+      if (fotoPrev) {
+        if (foto) {
+          fotoPrev.src = foto;
+          fotoPrev.style.display = 'block';
+        } else {
+          fotoPrev.removeAttribute('src');
+          fotoPrev.style.display = 'none';
+        }
+      }
+      if (!f || !(f.codigoBarras || '').trim()) {
+        try { gerarCodigoBarrasFuncionario(true); } catch (e) {}
+      } else {
+        try { desenharBarcodeFuncionario(); } catch (e) {}
+      }
       document.getElementById('modal-funcionario').classList.add('show');
     }
 
@@ -14611,6 +14704,20 @@ function cancelarVendaPendente(id) {
       const cargo = (document.getElementById('func-cargo').value || '').trim();
       if (!nome) { toast('Informe o nome do funcionário', 'error'); return; }
       if (!cargo) { toast('Informe o cargo / função', 'error'); return; }
+      let codigoBarras = normalizarCodigoBarras((document.getElementById('func-barcode') || {}).value || '');
+      if (!codigoBarras) {
+        gerarCodigoBarrasFuncionario(true);
+        codigoBarras = normalizarCodigoBarras((document.getElementById('func-barcode') || {}).value || '');
+      }
+      if (!codigoBarras) { toast('Informe ou gere o código de barras do funcionário', 'error'); return; }
+      const outro = (estado.funcionarios || []).find(x =>
+        x && x.id !== id && normalizarCodigoBarras(x.codigoBarras || '') === codigoBarras
+      );
+      if (outro) {
+        toast('Este código de barras já está vinculado a outro funcionário (' + (outro.nome || '') + ')', 'error');
+        return;
+      }
+      const foto = ((document.getElementById('func-foto-data') || {}).value || '').trim();
       const dados = {
         nome,
         cpf: (document.getElementById('func-cpf').value || '').trim(),
@@ -14626,16 +14733,18 @@ function cancelarVendaPendente(id) {
         tipoContrato: document.getElementById('func-contrato').value || 'clt',
         status: document.getElementById('func-status').value || 'ativo',
         pix: (document.getElementById('func-pix').value || '').trim(),
-        obs: (document.getElementById('func-obs').value || '').trim()
+        obs: (document.getElementById('func-obs').value || '').trim(),
+        codigoBarras,
+        foto
       };
       if (id) {
         const f = getFuncionario(id);
         if (!f) return;
         Object.assign(f, dados);
-        registrarLog('Editar funcionário', nome + ' · ' + cargo, 'rh');
+        registrarLog('Editar funcionário', nome + ' · ' + cargo + ' · CB ' + codigoBarras, 'rh');
       } else {
         estado.funcionarios.unshift(Object.assign({ id: uid(), criadoEm: new Date().toISOString() }, dados));
-        registrarLog('Novo funcionário', nome + ' · ' + cargo, 'rh');
+        registrarLog('Novo funcionário', nome + ' · ' + cargo + ' · CB ' + codigoBarras, 'rh');
       }
       salvar();
       fecharModalFuncionario();
@@ -14659,7 +14768,462 @@ function cancelarVendaPendente(id) {
       toast('Funcionário excluído');
     }
 
-    // --- Bate-ponto + Log RH ---
+    // --- Código de barras / foto do funcionário ---
+    function gerarCodigoBarrasFuncionario(silencioso) {
+      const el = document.getElementById('func-barcode');
+      if (!el) return;
+      // Código numérico único legível por leitores comuns (CODE128)
+      const base = 'F' + String(Date.now()).slice(-10) + String(Math.floor(Math.random() * 90) + 10);
+      el.value = base;
+      desenharBarcodeFuncionario();
+      if (!silencioso) toast('Código gerado: ' + base, 'success');
+    }
+
+    function desenharBarcodeFuncionario() {
+      const el = document.getElementById('func-barcode');
+      const svg = document.getElementById('func-barcode-svg');
+      const vazio = document.getElementById('func-barcode-vazio');
+      if (!svg) return;
+      const codigo = normalizarCodigoBarras(el ? el.value : '');
+      svg.innerHTML = '';
+      if (!codigo) {
+        if (vazio) vazio.style.display = 'block';
+        return;
+      }
+      if (vazio) vazio.style.display = 'none';
+      if (typeof JsBarcode === 'undefined') {
+        svg.outerHTML = '<div id="func-barcode-svg" style="font-family:ui-monospace,monospace;font-size:1.1rem;padding:0.5rem;">' + codigo + '</div>';
+        return;
+      }
+      try {
+        JsBarcode(svg, codigo, {
+          format: 'CODE128',
+          width: 2,
+          height: 64,
+          displayValue: true,
+          fontSize: 14,
+          margin: 8,
+          background: '#ffffff',
+          lineColor: '#0f1424'
+        });
+      } catch (e) {
+        console.warn(e);
+        if (vazio) {
+          vazio.style.display = 'block';
+          vazio.textContent = 'Não foi possível desenhar o código. Verifique o valor.';
+        }
+      }
+    }
+
+    function previewFotoFuncionario(ev) {
+      const file = ev && ev.target && ev.target.files && ev.target.files[0];
+      const dataEl = document.getElementById('func-foto-data');
+      const img = document.getElementById('func-foto-preview');
+      if (!file) return;
+      if (!file.type || !file.type.startsWith('image/')) {
+        toast('Selecione uma imagem', 'error');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function () {
+        let dataUrl = String(reader.result || '');
+        // Reduz tamanho se muito grande
+        const imgTmp = new Image();
+        imgTmp.onload = function () {
+          const maxW = 360;
+          const scale = Math.min(1, maxW / imgTmp.width);
+          const w = Math.round(imgTmp.width * scale);
+          const h = Math.round(imgTmp.height * scale);
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(imgTmp, 0, 0, w, h);
+          try { dataUrl = canvas.toDataURL('image/jpeg', 0.78); } catch (e) {}
+          if (dataEl) dataEl.value = dataUrl;
+          if (img) { img.src = dataUrl; img.style.display = 'block'; }
+        };
+        imgTmp.onerror = function () {
+          if (dataEl) dataEl.value = dataUrl;
+          if (img) { img.src = dataUrl; img.style.display = 'block'; }
+        };
+        imgTmp.src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function limparFotoFuncionario() {
+      const dataEl = document.getElementById('func-foto-data');
+      const img = document.getElementById('func-foto-preview');
+      const file = document.getElementById('func-foto');
+      if (dataEl) dataEl.value = '';
+      if (img) { img.removeAttribute('src'); img.style.display = 'none'; }
+      if (file) file.value = '';
+    }
+
+    function imprimirBarcodeFuncionario() {
+      const codigo = normalizarCodigoBarras((document.getElementById('func-barcode') || {}).value || '');
+      const nome = ((document.getElementById('func-nome') || {}).value || '').trim() || 'Funcionário';
+      if (!codigo) { toast('Gere ou informe o código primeiro', 'error'); return; }
+      const cargo = ((document.getElementById('func-cargo') || {}).value || '').trim();
+      const departamento = ((document.getElementById('func-departamento') || {}).value || '').trim();
+      const foto = ((document.getElementById('func-foto-data') || {}).value || '').trim();
+
+      // Gera código de barras SEM os números (displayValue: false)
+      let svgHtml = '';
+      try {
+        if (typeof JsBarcode !== 'undefined') {
+          const tmp = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          JsBarcode(tmp, codigo, {
+            format: 'CODE128',
+            width: 2.2,
+            height: 56,
+            displayValue: false,
+            margin: 6,
+            background: '#ffffff',
+            lineColor: '#0f1424'
+          });
+          svgHtml = tmp.outerHTML;
+        } else {
+          const svgTela = document.getElementById('func-barcode-svg');
+          if (svgTela) {
+            // Remove texto numérico do SVG da tela, se houver
+            const clone = svgTela.cloneNode(true);
+            clone.querySelectorAll('text').forEach(function (t) { t.remove(); });
+            svgHtml = clone.outerHTML;
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+
+      const fotoHtml = foto
+        ? '<img src="' + foto + '" alt="Foto" style="width:110px;height:110px;border-radius:14px;object-fit:cover;border:2px solid #1a2544;display:block;margin:0 auto 12px;" />'
+        : '<div style="width:110px;height:110px;border-radius:14px;background:#eef0f6;border:2px dashed #c5cad8;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;font-size:42px;">👤</div>';
+
+      const subCargo = [cargo, departamento].filter(Boolean).join(' · ');
+
+      const htmlVia =
+        '<div style="text-align:center;font-family:Segoe UI,system-ui,sans-serif;padding:18px 16px;max-width:280px;margin:0 auto;border:2px solid #1a2544;border-radius:16px;">' +
+          fotoHtml +
+          '<div style="font-weight:800;font-size:17px;margin-bottom:4px;color:#0f1424;line-height:1.25;">' + nome + '</div>' +
+          (subCargo ? '<div style="color:#555;font-size:13px;margin-bottom:12px;">' + subCargo + '</div>' : '<div style="height:8px;"></div>') +
+          (svgHtml
+            ? '<div style="display:flex;justify-content:center;margin:0 auto 4px;">' + svgHtml + '</div>'
+            : '') +
+          '<div style="margin-top:10px;font-size:11px;color:#666;">Crachá / bate-ponto</div>' +
+        '</div>';
+
+      if (typeof mostrarComprovanteParaImpressao === 'function') {
+        mostrarComprovanteParaImpressao(htmlVia, { titulo: '▦ Crachá — ' + nome });
+      } else {
+        const w = window.open('');
+        if (w) { w.document.write(htmlVia); w.document.close(); w.print(); }
+      }
+    }
+
+    function mostrarBarcodeFuncionario(id) {
+      const f = getFuncionario(id);
+      if (!f) return;
+      abrirModalFuncionario(id);
+      setTimeout(function () {
+        try { desenharBarcodeFuncionario(); } catch (e) {}
+      }, 50);
+    }
+
+    function buscarFuncionarioPorCodigoBarras(codigo) {
+      const c = normalizarCodigoBarras(codigo);
+      if (!c) return null;
+      garantirArraysRh();
+      return (estado.funcionarios || []).find(f => normalizarCodigoBarras(f.codigoBarras || '') === c) || null;
+    }
+
+    let _batePontoFuncionarioId = null;
+    let _batePontoAutoTimer = null;
+    let _batePontoAutoCountdown = null;
+    let _batePontoUltimoScanTs = 0;
+    let _batePontoUltimoCodigo = '';
+
+    function fotoPlaceholderFuncionario() {
+      return 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="88" height="88"><rect fill="#eef0f6" width="88" height="88"/><text x="44" y="50" text-anchor="middle" font-size="28">👤</text></svg>');
+    }
+
+    function mostrarFeedbackBatePontoAuto(f, tipo, detalheHtml) {
+      const box = document.getElementById('bate-ponto-auto-feedback');
+      if (!box) return;
+      const foto = document.getElementById('bate-ponto-auto-foto');
+      const titulo = document.getElementById('bate-ponto-auto-titulo');
+      const nome = document.getElementById('bate-ponto-auto-nome');
+      const cargo = document.getElementById('bate-ponto-auto-cargo');
+      const detalhe = document.getElementById('bate-ponto-auto-detalhe');
+      const timerEl = document.getElementById('bate-ponto-auto-timer');
+
+      if (foto) foto.src = f.foto || fotoPlaceholderFuncionario();
+      if (nome) nome.textContent = f.nome || '—';
+      if (cargo) cargo.textContent = (f.cargo || '—') + (f.departamento ? ' · ' + f.departamento : '');
+      if (detalhe) detalhe.innerHTML = detalheHtml || '';
+
+      if (tipo === 'entrada') {
+        box.style.background = 'linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%)';
+        box.style.borderColor = '#6ee7b7';
+        if (titulo) titulo.innerHTML = '✅ Ponto confirmado — ENTRADA';
+      } else {
+        box.style.background = 'linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%)';
+        box.style.borderColor = '#fdba74';
+        if (titulo) titulo.innerHTML = '🏁 Ponto encerrado — SAÍDA';
+      }
+
+      box.classList.remove('hidden');
+
+      // Esconde o card manual e a dica enquanto a confirmação está visível
+      const card = document.getElementById('bate-ponto-func-card');
+      const hint = document.getElementById('bate-ponto-vazio-hint');
+      if (card) card.classList.add('hidden');
+      if (hint) hint.classList.add('hidden');
+
+      if (_batePontoAutoTimer) clearTimeout(_batePontoAutoTimer);
+      if (_batePontoAutoCountdown) clearInterval(_batePontoAutoCountdown);
+
+      let restante = 5;
+      if (timerEl) timerEl.textContent = 'Fecha em ' + restante + ' s…';
+      _batePontoAutoCountdown = setInterval(function () {
+        restante -= 1;
+        if (timerEl) timerEl.textContent = restante > 0 ? ('Fecha em ' + restante + ' s…') : 'Fechando…';
+        if (restante <= 0 && _batePontoAutoCountdown) {
+          clearInterval(_batePontoAutoCountdown);
+          _batePontoAutoCountdown = null;
+        }
+      }, 1000);
+
+      _batePontoAutoTimer = setTimeout(function () {
+        box.classList.add('hidden');
+        if (hint) hint.classList.remove('hidden');
+        limparSelecaoBatePonto(false);
+        const inp = document.getElementById('bate-ponto-barcode-input');
+        if (inp) try { inp.focus(); } catch (e) {}
+        _batePontoAutoTimer = null;
+      }, 5000);
+    }
+
+    function aplicarCodigoBarrasNoBatePonto(codigo) {
+      const c = normalizarCodigoBarras(codigo);
+      if (!c) return;
+
+      // Evita dupla leitura acidental do mesmo código em sequência muito rápida
+      const agora = Date.now();
+      if (c === _batePontoUltimoCodigo && (agora - _batePontoUltimoScanTs) < 1800) {
+        toast('Aguarde um instante antes de ler o mesmo código de novo', 'warning');
+        const inp = document.getElementById('bate-ponto-barcode-input');
+        if (inp) inp.value = '';
+        return;
+      }
+      _batePontoUltimoCodigo = c;
+      _batePontoUltimoScanTs = agora;
+
+      if (!temPermissao('bate-ponto') && !isAdmin()) {
+        toast('Sem permissão de bate-ponto', 'error');
+        return;
+      }
+
+      const f = buscarFuncionarioPorCodigoBarras(c);
+      if (!f) {
+        toast('Nenhum funcionário com o código ' + c, 'error');
+        limparSelecaoBatePonto(true);
+        const inpErr = document.getElementById('bate-ponto-barcode-input');
+        if (inpErr) inpErr.value = '';
+        return;
+      }
+
+      // Preenche o card (útil se o feedback falhar) e registra automaticamente
+      selecionarFuncionarioBatePonto(f, true);
+      const aberto = pontoAbertoDoFuncionario(f.id);
+
+      if (aberto) {
+        // Já tem ponto aberto → fecha automaticamente
+        const ok = fecharPontoBatePontoFuncionario(true);
+        if (ok === false) return;
+        const data = hoje();
+        const hora = agoraHoraLocal();
+        const min = duracaoPontoMinutos(aberto);
+        const durTxt = formatarDuracaoMin(min);
+        mostrarFeedbackBatePontoAuto(
+          f,
+          'saida',
+          'Saída em <strong>' + formatarData(data) + ' às ' + hora + '</strong>' +
+          (durTxt && durTxt !== '—' ? '<br>Duração: <strong>' + durTxt + '</strong>' : '') +
+          '<br><span style="color:#9a3412;">Ponto encerrado com sucesso.</span>'
+        );
+      } else {
+        // Sem ponto aberto → entrada automática
+        const ok = registrarEntradaBatePontoFuncionario(true);
+        if (ok === false) return;
+        const data = hoje();
+        const hora = agoraHoraLocal();
+        const pont = avaliarPontualidadeEntrada(hora);
+        const atrasoTxt = pont.pontualidade === 'atrasado'
+          ? ('<br><span style="color:#b45309;">Atrasado em ' + (pont.minutosAtraso || 0) + ' min</span>')
+          : '<br><span style="color:#047857;">No horário</span>';
+        mostrarFeedbackBatePontoAuto(
+          f,
+          'entrada',
+          'Entrada em <strong>' + formatarData(data) + ' às ' + hora + '</strong>' + atrasoTxt +
+          '<br><span style="color:#065f46;">Ponto confirmado com sucesso.</span>'
+        );
+      }
+
+      const inp = document.getElementById('bate-ponto-barcode-input');
+      if (inp) inp.value = '';
+    }
+
+    function buscarFuncionarioBatePontoPorCodigo() {
+      const inp = document.getElementById('bate-ponto-barcode-input');
+      const codigo = normalizarCodigoBarras(inp ? inp.value : '');
+      if (!codigo) { toast('Informe o código de barras', 'error'); return; }
+      aplicarCodigoBarrasNoBatePonto(codigo);
+    }
+
+    function selecionarFuncionarioBatePonto(f, silencioso) {
+      if (!f) return;
+      _batePontoFuncionarioId = f.id;
+      const card = document.getElementById('bate-ponto-func-card');
+      const hint = document.getElementById('bate-ponto-vazio-hint');
+      if (card) card.classList.remove('hidden');
+      if (hint) hint.classList.add('hidden');
+      const foto = document.getElementById('bate-ponto-func-foto');
+      if (foto) {
+        if (f.foto) {
+          foto.src = f.foto;
+        } else {
+          foto.src = fotoPlaceholderFuncionario();
+        }
+      }
+      const nome = document.getElementById('bate-ponto-func-nome');
+      if (nome) nome.textContent = f.nome || '—';
+      const cargo = document.getElementById('bate-ponto-func-cargo');
+      if (cargo) cargo.textContent = (f.cargo || '—') + (f.departamento ? ' · ' + f.departamento : '');
+      const cod = document.getElementById('bate-ponto-func-codigo');
+      if (cod) cod.textContent = f.codigoBarras ? ('Código: ' + f.codigoBarras) : '';
+      atualizarPainelBatePonto();
+      if (!silencioso) toast('Funcionário: ' + (f.nome || ''), 'success');
+    }
+
+    function limparSelecaoBatePonto(manterInput) {
+      _batePontoFuncionarioId = null;
+      const card = document.getElementById('bate-ponto-func-card');
+      const hint = document.getElementById('bate-ponto-vazio-hint');
+      if (card) card.classList.add('hidden');
+      if (hint) hint.classList.remove('hidden');
+      if (!manterInput) {
+        const inp = document.getElementById('bate-ponto-barcode-input');
+        if (inp) inp.value = '';
+      }
+      const btnEnt = document.getElementById('btn-registrar-entrada');
+      const btnSai = document.getElementById('btn-fechar-ponto');
+      if (btnEnt) btnEnt.style.display = '';
+      if (btnSai) btnSai.style.display = 'none';
+    }
+
+    function pontoAbertoDoFuncionario(funcId) {
+      garantirBatePonto();
+      if (!funcId) return null;
+      return (estado.batePonto || []).find(p =>
+        p.status === 'aberto' && String(p.funcionarioId || '') === String(funcId)
+      ) || null;
+    }
+
+    function registrarEntradaBatePontoFuncionario(silencioso) {
+      if (!temPermissao('bate-ponto') && !isAdmin()) {
+        toast('Sem permissão de bate-ponto', 'error');
+        return false;
+      }
+      garantirBatePonto();
+      const f = getFuncionario(_batePontoFuncionarioId);
+      if (!f) { toast('Selecione um funcionário pelo código de barras', 'error'); return false; }
+      if (pontoAbertoDoFuncionario(f.id)) {
+        toast('Já existe um ponto em aberto para este funcionário. Feche o ponto antes.', 'error');
+        return false;
+      }
+      const data = hoje();
+      const hora = agoraHoraLocal();
+      const pont = avaliarPontualidadeEntrada(hora);
+      const nome = f.nome || 'Funcionário';
+      estado.batePonto.unshift({
+        id: uid(),
+        funcionarioId: f.id,
+        usuarioId: f.id,
+        usuarioNome: nome,
+        usuarioLogin: '',
+        dataEntrada: data,
+        horaEntrada: hora,
+        dataSaida: '',
+        horaSaida: '',
+        status: 'aberto',
+        pontualidade: pont.pontualidade,
+        minutosAtraso: pont.minutosAtraso || 0,
+        fotoEntrada: f.foto || '',
+        registradoPor: (usuarioAtual && (usuarioAtual.nome || usuarioAtual.login)) || nome,
+        criadoEm: new Date().toISOString()
+      });
+      // Remove faltas em andamento do dia
+      if (Array.isArray(estado.rhFaltas)) {
+        estado.rhFaltas = estado.rhFaltas.filter(x => {
+          if (String(x.usuarioId) !== String(f.id) && String(x.funcionarioId || '') !== String(f.id)) return true;
+          if (x.data !== data) return true;
+          if (x.status === 'aprovada' || x.status === 'justificada') return true;
+          return false;
+        });
+      }
+      const tagAtraso = pont.pontualidade === 'atrasado'
+        ? (' · ATRASADO (' + pont.minutosAtraso + ' min)')
+        : ' · no horário';
+      registrarLog('Bate-ponto entrada', nome + ' · CB ' + (f.codigoBarras || '') + ' · ' + formatarData(data) + ' ' + hora + tagAtraso, 'rh');
+      salvar();
+      atualizarPainelBatePonto();
+      try { renderRhResumo(); } catch (e) {}
+      try { renderRhLogPontos(); } catch (e) {}
+      if (!silencioso) {
+        if (pont.pontualidade === 'atrasado') {
+          toast('Entrada de ' + nome + ' às ' + hora + ' — atrasado em ' + pont.minutosAtraso + ' min', 'warning');
+        } else {
+          toast('Entrada de ' + nome + ': ' + formatarData(data) + ' às ' + hora, 'success');
+        }
+      }
+      return true;
+    }
+
+    function fecharPontoBatePontoFuncionario(silencioso) {
+      if (!temPermissao('bate-ponto') && !isAdmin()) {
+        toast('Sem permissão de bate-ponto', 'error');
+        return false;
+      }
+      garantirBatePonto();
+      const f = getFuncionario(_batePontoFuncionarioId);
+      if (!f) { toast('Selecione um funcionário pelo código de barras', 'error'); return false; }
+      const aberto = pontoAbertoDoFuncionario(f.id);
+      if (!aberto) {
+        toast('Não há ponto em aberto para este funcionário.', 'error');
+        return false;
+      }
+      const data = hoje();
+      const hora = agoraHoraLocal();
+      const nome = f.nome || 'Funcionário';
+      aberto.dataSaida = data;
+      aberto.horaSaida = hora;
+      aberto.status = 'fechado';
+      aberto.fechadoPor = (usuarioAtual && (usuarioAtual.nome || usuarioAtual.login)) || nome;
+      aberto.fechadoEm = new Date().toISOString();
+      registrarLog('Bate-ponto saída', nome + ' · CB ' + (f.codigoBarras || '') + ' · ' + formatarData(data) + ' ' + hora, 'rh');
+      salvar();
+      atualizarPainelBatePonto();
+      try { renderRhResumo(); } catch (e) {}
+      try { renderRhLogPontos(); } catch (e) {}
+      if (!silencioso) {
+        toast('Saída de ' + nome + ': ' + formatarData(data) + ' às ' + hora, 'success');
+      }
+      return true;
+    }
+
+        // --- Bate-ponto + Log RH ---
     function garantirBatePonto() {
       if (!Array.isArray(estado.batePonto)) estado.batePonto = [];
     }
@@ -14718,78 +15282,70 @@ function cancelarVendaPendente(id) {
 
     function renderBatePonto() {
       garantirBatePonto();
-      const nomeEl = document.getElementById('bate-ponto-nome-usuario');
-      const papelEl = document.getElementById('bate-ponto-papel-usuario');
-      if (nomeEl) nomeEl.textContent = nomeUsuarioBatePonto();
-      if (papelEl) {
-        const papel = usuarioAtual ? (typeof papelLabel === 'function' ? papelLabel(usuarioAtual.papel) : usuarioAtual.papel) : '—';
-        const login = usuarioAtual && usuarioAtual.login ? '@' + usuarioAtual.login : '';
-        papelEl.textContent = (papel || '—') + (login ? ' · ' + login : '');
-      }
       atualizarPainelBatePonto();
+      setTimeout(function () {
+        const inp = document.getElementById('bate-ponto-barcode-input');
+        if (inp) try { inp.focus(); } catch (e) {}
+      }, 120);
     }
 
     function atualizarPainelBatePonto() {
       garantirBatePonto();
-      const userId = idUsuarioBatePonto();
       const box = document.getElementById('bate-ponto-status-box');
       const btnEnt = document.getElementById('btn-registrar-entrada');
       const btnSai = document.getElementById('btn-fechar-ponto');
       const tbody = document.getElementById('lista-bate-ponto-hoje');
-
-      if (!userId) {
-        if (box) box.innerHTML = '<p style="color:var(--text-muted);font-size:0.9rem;">Faça login para bater o ponto.</p>';
-        if (btnEnt) btnEnt.style.display = 'none';
-        if (btnSai) btnSai.style.display = 'none';
-        if (tbody) tbody.innerHTML = '<tr><td colspan="5" class="empty">Sem usuário logado.</td></tr>';
-        return;
-      }
-
-      const aberto = pontoAbertoDoUsuario(userId);
-      if (btnEnt) btnEnt.style.display = aberto ? 'none' : '';
-      if (btnSai) btnSai.style.display = aberto ? '' : 'none';
-
       const cfg = garantirRhConfig();
-      if (box) {
-        if (aberto) {
-          const atrasoTxt = aberto.pontualidade === 'atrasado'
-            ? (' <span class="status aberto">Atrasado' + (aberto.minutosAtraso ? ' · ' + aberto.minutosAtraso + ' min' : '') + '</span>')
-            : ' <span class="status ok">No horário</span>';
-          box.innerHTML =
-            '<div style="font-weight:750;color:var(--primary-dark);margin-bottom:0.35rem;">🟡 Ponto em aberto' + atrasoTxt + '</div>' +
-            '<p style="font-size:0.9rem;line-height:1.5;margin:0;">Entrada em <strong>' + formatarDataHoraPonto(aberto.dataEntrada, aberto.horaEntrada) + '</strong>.<br>' +
-            'Quando terminar, toque em <strong>Fechar ponto</strong> — a saída será marcada com a data e hora de agora.</p>';
-        } else {
-          const pontAgora = avaliarPontualidadeEntrada(agoraHoraLocal());
-          const aviso = pontAgora.pontualidade === 'atrasado'
-            ? ('<br><span style="color:#b45309;">Se registrar agora, entrará como <strong>atrasado</strong> (horário ' + (cfg.horaEntrada || '—') + ', tolerância ' + (cfg.toleranciaMin || 0) + ' min).</span>')
-            : ('<br><span style="color:#047857;">Dentro do horário esperado (' + (cfg.horaEntrada || '—') + ' + ' + (cfg.toleranciaMin || 0) + ' min).</span>');
-          box.innerHTML =
-            '<div style="font-weight:750;color:var(--primary-dark);margin-bottom:0.35rem;">🟢 Pronto para registrar</div>' +
-            '<p style="font-size:0.9rem;line-height:1.5;margin:0;">Toque em <strong>Registrar ponto</strong> para marcar a <strong>entrada</strong> na sua conta (<strong>' +
-            escaparHtmlSimples(nomeUsuarioBatePonto()) + '</strong>).' + aviso + '</p>';
+
+      const f = _batePontoFuncionarioId ? getFuncionario(_batePontoFuncionarioId) : null;
+      if (f) {
+        const aberto = pontoAbertoDoFuncionario(f.id);
+        if (btnEnt) btnEnt.style.display = aberto ? 'none' : '';
+        if (btnSai) btnSai.style.display = aberto ? '' : 'none';
+        if (box) {
+          if (aberto) {
+            const atrasoTxt = aberto.pontualidade === 'atrasado'
+              ? (' <span class="status aberto">Atrasado' + (aberto.minutosAtraso ? ' · ' + aberto.minutosAtraso + ' min' : '') + '</span>')
+              : ' <span class="status ok">No horário</span>';
+            box.innerHTML =
+              '<div style="font-weight:750;color:var(--primary-dark);margin-bottom:0.35rem;">🟡 Ponto em aberto' + atrasoTxt + '</div>' +
+              '<p style="font-size:0.9rem;line-height:1.5;margin:0;">Entrada em <strong>' + formatarDataHoraPonto(aberto.dataEntrada, aberto.horaEntrada) + '</strong>.<br>' +
+              'Toque em <strong>Fechar ponto</strong> para registrar a saída agora.</p>';
+          } else {
+            const pontAgora = avaliarPontualidadeEntrada(agoraHoraLocal());
+            const aviso = pontAgora.pontualidade === 'atrasado'
+              ? ('<br><span style="color:#b45309;">Se registrar agora, entrará como <strong>atrasado</strong> (horário ' + (cfg.horaEntrada || '—') + ', tolerância ' + (cfg.toleranciaMin || 0) + ' min).</span>')
+              : ('<br><span style="color:#047857;">Dentro do horário esperado (' + (cfg.horaEntrada || '—') + ' + ' + (cfg.toleranciaMin || 0) + ' min).</span>');
+            box.innerHTML =
+              '<div style="font-weight:750;color:var(--primary-dark);margin-bottom:0.35rem;">🟢 Pronto para registrar</div>' +
+              '<p style="font-size:0.9rem;line-height:1.5;margin:0;">Confirme a identidade de <strong>' +
+              escaparHtmlSimples(f.nome || '') + '</strong> e toque em <strong>Registrar entrada</strong>.' + aviso + '</p>';
+          }
         }
       }
 
       const hojeStr = hoje();
       const lista = (estado.batePonto || [])
-        .filter(p => String(p.usuarioId || '') === String(userId) && (p.dataEntrada === hojeStr || p.dataSaida === hojeStr))
+        .filter(p => p.dataEntrada === hojeStr || p.dataSaida === hojeStr)
         .slice()
-        .sort((a, b) => String(b.dataEntrada + b.horaEntrada).localeCompare(String(a.dataEntrada + a.horaEntrada)));
+        .sort((a, b) => String(b.dataEntrada + (b.horaEntrada || '')).localeCompare(String(a.dataEntrada + (a.horaEntrada || ''))));
       if (tbody) {
         if (!lista.length) {
-          tbody.innerHTML = '<tr><td colspan="5" class="empty"><div class="icon">⏱️</div>Nenhum registro seu hoje.</td></tr>';
+          tbody.innerHTML = '<tr><td colspan="6" class="empty"><div class="icon">⏱️</div>Nenhum ponto registrado hoje.</td></tr>';
         } else {
           tbody.innerHTML = lista.map(p => {
             const min = duracaoPontoMinutos(p);
+            const nome = nomeNoLogPonto(p);
             const pontBadge = p.pontualidade === 'atrasado'
               ? ' <span class="status aberto">Atrasado</span>'
               : (p.horaEntrada ? ' <span class="status ok">No horário</span>' : '');
-            const foto = p.fotoEntrada
-              ? '<img src="' + p.fotoEntrada + '" alt="Selfie" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--border);cursor:pointer;" onclick="verSelfiePonto(this.src)" />'
+            const fotoSrc = p.fotoEntrada || (p.funcionarioId && (getFuncionario(p.funcionarioId) || {}).foto) || '';
+            const foto = fotoSrc
+              ? '<img src="' + fotoSrc + '" alt="Foto" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid var(--border);cursor:pointer;" onclick="verSelfiePonto(this.src)" />'
               : '<span style="color:var(--text-muted);font-size:0.78rem;">—</span>';
             return '<tr>' +
               '<td>' + foto + '</td>' +
+              '<td><strong>' + escaparHtmlSimples(nome) + '</strong></td>' +
               '<td>' + formatarDataHoraPonto(p.dataEntrada, p.horaEntrada) + pontBadge + '</td>' +
               '<td>' + (p.status === 'fechado' ? formatarDataHoraPonto(p.dataSaida, p.horaSaida) : '—') + '</td>' +
               '<td>' + formatarDuracaoMin(min) + '</td>' +
@@ -14800,7 +15356,7 @@ function cancelarVendaPendente(id) {
       }
     }
 
-    let _selfiePontoStream = null;
+        let _selfiePontoStream = null;
     let _selfiePontoDataUrl = null;
 
     function setSelfiePontoStatus(msg) {
