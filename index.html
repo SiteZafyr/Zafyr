@@ -2688,7 +2688,7 @@
             <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-funcionarios" onclick="mostrarAbaRh('funcionarios')">👥 Funcionários</button>
             <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-ponto" onclick="mostrarAbaRh('ponto')">📋 Log de pontos</button>
             <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-faltas" onclick="mostrarAbaRh('faltas')">🚫 Faltas</button>
-            <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-ferias" onclick="mostrarAbaRh('ferias')">🏖️ Férias</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-ferias" onclick="mostrarAbaRh('ferias')">🏖️ Férias / Afast.</button>
             <button type="button" class="btn btn-secondary btn-sm" id="rh-tab-pagamentos" onclick="mostrarAbaRh('pagamentos')">💵 Pagamentos</button>
           </div>
         </div>
@@ -2737,66 +2737,6 @@
               </div>
             </div>
             <p id="rh-horario-resumo" style="font-size:0.82rem;color:var(--text-muted);margin-top:0.5rem;"></p>
-          </div>
-
-          <div class="panel" style="margin-bottom:1rem;">
-            <div class="panel-header">
-              <h3>🏥 Atestados</h3>
-              <div class="btn-group">
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-rh-atestados" onclick="toggleSecaoRh('rh-corpo-atestados','btn-toggle-rh-atestados')">▶ Abrir</button>
-                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalRhAtestado()">+ Registrar atestado</button>
-              </div>
-            </div>
-            <div id="rh-corpo-atestados" class="hidden">
-              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.75rem;">
-                Funcionário com atestado no período <strong>não conta falta</strong>. Informe a data de retorno.
-                Botões de excluir seguem a permissão <strong>Pode excluir</strong> do módulo RH em Categorias.
-              </p>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Funcionário</th>
-                      <th>Início</th>
-                      <th>Retorno</th>
-                      <th>Status</th>
-                      <th>Obs.</th>
-                      <th>Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody id="lista-rh-atestados"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel" style="margin-bottom:1rem;">
-            <div class="panel-header">
-              <h3>🚫 Faltas (em andamento / para aprovar)</h3>
-              <div class="btn-group">
-                <button type="button" class="btn btn-secondary btn-sm" id="btn-toggle-rh-faltas" onclick="toggleSecaoRh('rh-corpo-faltas','btn-toggle-rh-faltas')">▶ Abrir</button>
-                <button type="button" class="btn btn-secondary btn-sm" onclick="renderRhFaltas()">🔄 Atualizar</button>
-              </div>
-            </div>
-            <div id="rh-corpo-faltas" class="hidden">
-              <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.75rem;">
-                Aprovar e justificar usam a permissão de <strong>editar</strong> do RH. Excluir usa a permissão <strong>Pode excluir</strong> em Categorias.
-              </p>
-              <div class="table-wrap">
-                <table>
-                  <thead>
-                    <tr>
-                      <th>Funcionário</th>
-                      <th>Data</th>
-                      <th>Situação</th>
-                      <th>Obs.</th>
-                      <th>Ações</th>
-                    </tr>
-                  </thead>
-                  <tbody id="lista-rh-faltas"></tbody>
-                </table>
-              </div>
-            </div>
           </div>
 
           <div class="panel">
@@ -2973,12 +2913,51 @@
           </div>
         </div>
 
-        <!-- FÉRIAS -->
+        <!-- FÉRIAS / AFASTAMENTOS / ATESTADOS / FALTAS -->
         <div id="rh-aba-ferias" class="rh-aba hidden">
-          <div class="panel">
+          <div class="panel" id="rh-ferias-menu">
             <div class="panel-header">
-              <h3>Férias e afastamentos</h3>
-              <button type="button" class="btn btn-primary" onclick="abrirModalRhFerias()">+ Agendar férias</button>
+              <h3>🏖️ Férias e afastamentos</h3>
+            </div>
+            <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
+              Toque em uma opção para abrir. Férias, afastamentos e atestados não geram falta no período.
+            </p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.85rem;">
+              <button type="button" class="btn btn-secondary" onclick="abrirSecaoRhFerias('ferias')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
+                <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
+                  <strong style="font-size:0.98rem;color:var(--primary-dark);">🏖️ Férias</strong>
+                  <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Agendar e acompanhar períodos de férias</span>
+                </span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="abrirSecaoRhFerias('afastamentos')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
+                <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
+                  <strong style="font-size:0.98rem;color:var(--primary-dark);">🏥 Afastamentos</strong>
+                  <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Atestado longo, licença e multi-dias</span>
+                </span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="abrirSecaoRhFerias('atestados')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
+                <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
+                  <strong style="font-size:0.98rem;color:var(--primary-dark);">📋 Atestados</strong>
+                  <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Atestados médicos e data de retorno</span>
+                </span>
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="abrirSecaoRhFerias('faltas')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
+                <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
+                  <strong style="font-size:0.98rem;color:var(--primary-dark);">🚫 Faltas</strong>
+                  <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Em andamento e para aprovar</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Seção Férias -->
+          <div class="panel rh-ferias-secao hidden" id="rh-secao-ferias" data-rh-ferias-secao="ferias">
+            <div class="panel-header">
+              <h3>🏖️ Férias</h3>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="voltarMenuRhFerias()">← Voltar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalRhFerias()">+ Agendar férias</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
@@ -2994,6 +2973,98 @@
                   </tr>
                 </thead>
                 <tbody id="lista-rh-ferias"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Seção Afastamentos -->
+          <div class="panel rh-ferias-secao hidden" id="rh-secao-afastamentos" data-rh-ferias-secao="afastamentos">
+            <div class="panel-header">
+              <h3>🏥 Afastamentos</h3>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="voltarMenuRhFerias()">← Voltar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalRhAfastamento()">+ Registrar afastamento</button>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin:0 0 0.75rem;line-height:1.45;">
+              Use para afastamento de <strong>vários dias</strong> (atestado longo, licença, etc.).
+              No período o funcionário fica <strong>Afastado</strong>, <strong>não bate ponto</strong> e <strong>não gera falta</strong>.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Funcionário</th>
+                    <th>Início</th>
+                    <th>Fim / retorno</th>
+                    <th>Dias</th>
+                    <th>Motivo</th>
+                    <th>Status</th>
+                    <th>Obs.</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-rh-afastamentos"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Seção Atestados -->
+          <div class="panel rh-ferias-secao hidden" id="rh-secao-atestados" data-rh-ferias-secao="atestados">
+            <div class="panel-header">
+              <h3>📋 Atestados</h3>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="voltarMenuRhFerias()">← Voltar</button>
+                <button type="button" class="btn btn-primary btn-sm" onclick="abrirModalRhAtestado()">+ Registrar atestado</button>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.75rem;">
+              Funcionário com atestado no período <strong>não conta falta</strong>. Informe a data de retorno.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Funcionário</th>
+                    <th>Início</th>
+                    <th>Retorno</th>
+                    <th>Status</th>
+                    <th>Obs.</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-rh-atestados"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Seção Faltas -->
+          <div class="panel rh-ferias-secao hidden" id="rh-secao-faltas" data-rh-ferias-secao="faltas">
+            <div class="panel-header">
+              <h3>🚫 Faltas (em andamento / para aprovar)</h3>
+              <div class="btn-group">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="voltarMenuRhFerias()">← Voltar</button>
+                <button type="button" class="btn btn-secondary btn-sm" onclick="renderRhFaltas()">🔄 Atualizar</button>
+                <button type="button" class="btn btn-warning btn-sm" onclick="forcarGerarFaltasHoje()">⚡ Gerar faltas agora</button>
+              </div>
+            </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.75rem;line-height:1.45;">
+              Lista os <strong>funcionários do RH</strong> que ainda não bateram ponto hoje.
+              Depois da abertura: <strong>em andamento</strong>; depois do fechamento: <strong>para aprovar</strong>.
+            </p>
+            <div id="rh-faltas-diagnostico" style="display:none;background:#f8f9fc;border:1px solid var(--border);border-radius:12px;padding:0.75rem 0.9rem;margin-bottom:0.85rem;font-size:0.82rem;line-height:1.5;color:var(--text-muted);"></div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Funcionário</th>
+                    <th>Data</th>
+                    <th>Situação</th>
+                    <th>Obs.</th>
+                    <th>Ações</th>
+                  </tr>
+                </thead>
+                <tbody id="lista-rh-faltas"></tbody>
               </table>
             </div>
           </div>
@@ -4458,6 +4529,62 @@
     </div>
   </div>
 
+  <!-- MODAL AFASTAMENTO RH -->
+  <div class="modal-overlay" id="modal-rh-afastamento">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-rh-afastamento-titulo">Registrar afastamento</h3>
+        <button class="modal-close" onclick="fecharModalRhAfastamento()">×</button>
+      </div>
+      <div class="modal-body">
+        <input type="hidden" id="rh-afast-id" />
+        <div class="form-grid">
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Funcionário *</label>
+            <select id="rh-afast-funcionario"></select>
+          </div>
+          <div class="form-group">
+            <label>Início *</label>
+            <input type="date" id="rh-afast-inicio" onchange="calcularDiasAfastamentoRh()" />
+          </div>
+          <div class="form-group">
+            <label>Fim / data de retorno *</label>
+            <input type="date" id="rh-afast-fim" onchange="calcularDiasAfastamentoRh()" />
+          </div>
+          <div class="form-group">
+            <label>Dias</label>
+            <input type="number" id="rh-afast-dias" min="1" readonly />
+          </div>
+          <div class="form-group">
+            <label>Motivo</label>
+            <select id="rh-afast-motivo">
+              <option value="atestado">Atestado médico</option>
+              <option value="licenca">Licença</option>
+              <option value="acidente">Acidente de trabalho</option>
+              <option value="outros">Outros</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="rh-afast-status">
+              <option value="ativo">Em afastamento</option>
+              <option value="encerrado">Encerrado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+          </div>
+          <div class="form-group" style="grid-column:1/-1;">
+            <label>Observação</label>
+            <input type="text" id="rh-afast-obs" placeholder="CID, médico, detalhes..." />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="fecharModalRhAfastamento()">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarRhAfastamento()">Salvar afastamento</button>
+      </div>
+    </div>
+  </div>
+
   <!-- MODAL PAGAMENTO RH -->
   <div class="modal-overlay" id="modal-rh-pagamento">
     <div class="modal">
@@ -5774,7 +5901,7 @@
       { id: 'funcionarios', label: '👥 Funcionários' },
       { id: 'ponto', label: '📋 Log de pontos' },
       { id: 'faltas', label: '🚫 Faltas' },
-      { id: 'ferias', label: '🏖️ Férias' },
+      { id: 'ferias', label: '🏖️ Férias / Afast.' },
       { id: 'pagamentos', label: '💵 Pagamentos' }
     ];
 
@@ -7026,11 +7153,11 @@
       const base = {
         produtos: [], clientes: [], dividas: [], movimentacoes: [],
         usuarios: [], vendas: [], logs: [], historicoMensal: [], cargos: [],
-        funcionarios: [], rhPonto: [], rhFerias: [], rhPagamentos: [], batePonto: [],
+        funcionarios: [], rhPonto: [], rhFerias: [], rhAfastamentos: [], rhPagamentos: [], batePonto: [],
         ultimoZeroMensal: 0, ultimaVenda: null
       };
       const e = { ...base, ...(data || {}) };
-      ['produtos','clientes','dividas','movimentacoes','usuarios','vendas','vendasPendentes','logs','historicoMensal','cargos','funcionarios','rhPonto','rhFerias','rhPagamentos','batePonto','rhAtestados','rhFaltas'].forEach(k => {
+      ['produtos','clientes','dividas','movimentacoes','usuarios','vendas','vendasPendentes','logs','historicoMensal','cargos','funcionarios','rhPonto','rhFerias','rhAfastamentos','rhPagamentos','batePonto','rhAtestados','rhFaltas'].forEach(k => {
         if (!Array.isArray(e[k])) e[k] = e[k] ? Object.values(e[k]) : [];
       });
       // Migra registros antigos de rhPonto manuais para o log unificado, se batePonto vazio
@@ -10242,6 +10369,7 @@
         function entrarNoApp() {
       try { sincronizarAvisosPlano(true); } catch (e) {}
       try { ligarListenerMensagens(); } catch (e) {}
+      try { iniciarMonitorFaltas(); } catch (e) {}
       document.getElementById('tela-login').classList.add('hidden');
       document.getElementById('app').classList.remove('hidden');
       document.getElementById('app').style.display = 'contents';
@@ -13737,6 +13865,7 @@ function cancelarVendaPendente(id) {
       if (!Array.isArray(estado.funcionarios)) estado.funcionarios = [];
       if (!Array.isArray(estado.rhPonto)) estado.rhPonto = [];
       if (!Array.isArray(estado.rhFerias)) estado.rhFerias = [];
+      if (!Array.isArray(estado.rhAfastamentos)) estado.rhAfastamentos = [];
       if (!Array.isArray(estado.rhPagamentos)) estado.rhPagamentos = [];
       if (!Array.isArray(estado.batePonto)) estado.batePonto = [];
     }
@@ -13767,7 +13896,7 @@ function cancelarVendaPendente(id) {
         el.innerHTML = optsTodos;
         if (prev) el.value = prev;
       });
-      ['rh-ponto-funcionario', 'rh-ferias-funcionario', 'rh-pag-funcionario'].forEach(id => {
+      ['rh-ponto-funcionario', 'rh-ferias-funcionario', 'rh-afast-funcionario', 'rh-pag-funcionario'].forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
         const prev = el.value;
@@ -13804,7 +13933,7 @@ function cancelarVendaPendente(id) {
       if (_rhAbaAtual === 'funcionarios') renderRhFuncionarios();
       if (_rhAbaAtual === 'ponto') { preencherSelectsRhFuncionarios(); renderRhLogPontos(); }
       if (_rhAbaAtual === 'faltas') { renderRhFaltasMes(); }
-      if (_rhAbaAtual === 'ferias') { preencherSelectsRhFuncionarios(); renderRhFerias(); }
+      if (_rhAbaAtual === 'ferias') { preencherSelectsRhFuncionarios(); try { voltarMenuRhFerias(); } catch (e) {} try { renderRhFerias(); } catch (e) {} try { renderRhAfastamentos(); } catch (e) {} try { renderRhAtestados(); } catch (e) {} try { renderRhFaltas(); } catch (e) {} }
       if (_rhAbaAtual === 'pagamentos') { preencherSelectsRhFuncionarios(); renderRhPagamentos(); }
     }
 
@@ -13841,7 +13970,7 @@ function cancelarVendaPendente(id) {
           horaEntrada: '08:00',
           toleranciaMin: 10,
           horaFechamento: '18:00',
-          diasAbertos: [1, 2, 3, 4, 5]
+          diasAbertos: [0, 1, 2, 3, 4, 5, 6]
         };
       }
       if (!estado.rhConfig.horaEntrada) estado.rhConfig.horaEntrada = '08:00';
@@ -13855,12 +13984,12 @@ function cancelarVendaPendente(id) {
           : '18:00';
       }
       if (!Array.isArray(estado.rhConfig.diasAbertos) || !estado.rhConfig.diasAbertos.length) {
-        estado.rhConfig.diasAbertos = [1, 2, 3, 4, 5];
+        estado.rhConfig.diasAbertos = [0, 1, 2, 3, 4, 5, 6];
       } else {
         estado.rhConfig.diasAbertos = estado.rhConfig.diasAbertos
           .map(n => Number(n))
           .filter(n => n >= 0 && n <= 6);
-        if (!estado.rhConfig.diasAbertos.length) estado.rhConfig.diasAbertos = [1, 2, 3, 4, 5];
+        if (!estado.rhConfig.diasAbertos.length) estado.rhConfig.diasAbertos = [0, 1, 2, 3, 4, 5, 6];
       }
       return estado.rhConfig;
     }
@@ -13916,10 +14045,22 @@ function cancelarVendaPendente(id) {
     }
 
     function horaParaMinutos(hhmm) {
-      const s = String(hhmm || '');
-      const m = s.match(/^(\d{1,2}):(\d{2})/);
+      const s = String(hhmm || '').trim();
+      if (!s) return null;
+      const m = s.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?/);
       if (!m) return null;
-      return parseInt(m[1], 10) * 60 + parseInt(m[2], 10);
+      const h = parseInt(m[1], 10);
+      const min = parseInt(m[2], 10);
+      if (isNaN(h) || isNaN(min) || h > 23 || min > 59) return null;
+      return h * 60 + min;
+    }
+
+    function normalizarHoraHHMM(v) {
+      const min = horaParaMinutos(v);
+      if (min == null) return '';
+      const h = Math.floor(min / 60);
+      const m = min % 60;
+      return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
     }
 
     /** Avalia se a hora de entrada está no horário ou atrasada */
@@ -13937,9 +14078,57 @@ function cancelarVendaPendente(id) {
       return { pontualidade: 'atrasado', minutosAtraso: minEnt - minEsp };
     }
 
+    function chaveFuncionarioRh(f) {
+      if (!f || typeof f !== 'object') return '';
+      if (f.id != null && String(f.id).trim() !== '') return String(f.id);
+      if (f.codigoBarras) return 'cb:' + String(f.codigoBarras);
+      if (f.cpf) return 'cpf:' + String(f.cpf).replace(/\D/g, '');
+      if (f.nome) return 'nome:' + String(f.nome).trim().toLowerCase();
+      return '';
+    }
+
+    function garantirIdFuncionarioRh(f) {
+      if (!f || typeof f !== 'object') return f;
+      if (f.id != null && String(f.id).trim() !== '') return f;
+      try { f.id = uid(); } catch (e) { f.id = 'f' + Date.now(); }
+      return f;
+    }
+
+    /** Status do RH em que NÃO se exige ponto e NÃO se gera falta */
+    function statusDispensaFalta(st) {
+      const s = String(st || 'ativo').toLowerCase().trim();
+      return s === 'inativo' || s === 'afastado' || s === 'ferias';
+    }
+
     function usuariosQueDevemBaterPonto() {
-      const lista = Array.isArray(estado.usuarios) ? estado.usuarios : [];
-      return lista.slice();
+      // Só funcionários ATIVOS do RH. Férias / afastado / inativo não batem ponto e não geram falta.
+      garantirArraysRh();
+      const out = [];
+      (estado.funcionarios || []).forEach(f => {
+        if (!f) return;
+        garantirIdFuncionarioRh(f);
+        if (!chaveFuncionarioRh(f)) return;
+        if (statusDispensaFalta(f.status)) return;
+        out.push(f);
+      });
+      return out;
+    }
+
+    /** Remove faltas em andamento/pendentes do dia para um funcionário (férias, atestado, etc.) */
+    function limparFaltasAbertasFuncionario(userKey, dataStr) {
+      if (!userKey) return 0;
+      const dia = dataStr || hoje();
+      if (!Array.isArray(estado.rhFaltas)) return 0;
+      const antes = estado.rhFaltas.length;
+      estado.rhFaltas = estado.rhFaltas.filter(f => {
+        if (f.data !== dia) return true;
+        const fKey = String(f.usuarioId || f.funcionarioId || '');
+        if (fKey !== String(userKey)) return true;
+        // Mantém aprovada/justificada no histórico
+        if (f.status === 'aprovada' || f.status === 'justificada') return true;
+        return false;
+      });
+      return antes - estado.rhFaltas.length;
     }
 
     function pontosDeHoje() {
@@ -13952,6 +14141,7 @@ function cancelarVendaPendente(id) {
       const set = new Set();
       pontosDeHoje().forEach(p => {
         if (p.usuarioId) set.add(String(p.usuarioId));
+        if (p.funcionarioId) set.add(String(p.funcionarioId));
       });
       return set;
     }
@@ -13959,8 +14149,10 @@ function cancelarVendaPendente(id) {
     function atestadoAtivoNaData(usuarioId, dataStr) {
       garantirRhAtestados();
       const d = dataStr || hoje();
+      const key = String(usuarioId || '');
       return (estado.rhAtestados || []).find(a => {
-        if (String(a.usuarioId) !== String(usuarioId)) return false;
+        const aKey = String(a.usuarioId || a.funcionarioId || '');
+        if (!key || aKey !== key) return false;
         if (a.status === 'cancelado') return false;
         const ini = a.inicio || '';
         const fim = a.fim || '';
@@ -13971,35 +14163,43 @@ function cancelarVendaPendente(id) {
 
     function emFeriasHoje(usuarioId, dataStr) {
       const d = dataStr || hoje();
-      // Férias do cadastro RH (funcionarios) por nome/id se houver vínculo — usa rhFerias
+      const key = String(usuarioId || '');
+      if (!key) return false;
+      const func = (estado.funcionarios || []).find(f => chaveFuncionarioRh(f) === key || String(f.id) === key);
+      if (func && String(func.status || '').toLowerCase() === 'ferias') return true;
       return (estado.rhFerias || []).some(fe => {
         if (fe.status === 'cancelada') return false;
         if (fe.status !== 'agendada' && fe.status !== 'gozada') return false;
-        // rhFerias liga a funcionarioId do cadastro RH; também aceita usuarioId se gravado
-        if (fe.usuarioId && String(fe.usuarioId) === String(usuarioId)) {
-          return d >= (fe.inicio || '') && d <= (fe.fim || '');
-        }
-        return false;
+        const feKey = String(fe.funcionarioId || fe.usuarioId || '');
+        if (feKey !== key) return false;
+        return d >= (fe.inicio || '') && d <= (fe.fim || '');
       });
     }
 
+    function emAfastamentoHoje(usuarioId, dataStr) {
+      garantirArraysRh();
+      const d = dataStr || hoje();
+      const key = String(usuarioId || '');
+      if (!key) return false;
+      // Status no cadastro
+      const func = (estado.funcionarios || []).find(f => chaveFuncionarioRh(f) === key || String(f.id) === key);
+      if (func && String(func.status || '').toLowerCase() === 'afastado') return true;
+      // Períodos cadastrados
+      return (estado.rhAfastamentos || []).some(a => {
+        if (a.status === 'cancelado' || a.status === 'encerrado') return false;
+        const aKey = String(a.funcionarioId || a.usuarioId || '');
+        if (aKey !== key) return false;
+        return d >= (a.inicio || '') && d <= (a.fim || '');
+      });
+    }
+
+
     function contagemFeriasHoje() {
       const d = hoje();
-      let n = 0;
-      // Cadastro RH status ferias
-      (estado.funcionarios || []).forEach(f => {
-        if (f.status === 'ferias') n++;
-      });
-      // Períodos de férias ativos
-      (estado.rhFerias || []).forEach(fe => {
-        if (fe.status === 'cancelada') return;
-        if (d >= (fe.inicio || '') && d <= (fe.fim || '')) n++;
-      });
-      // evita double-count simplificando: usa só períodos ativos OU status, prioriza períodos
       const porPeriodo = (estado.rhFerias || []).filter(fe =>
         fe.status !== 'cancelada' && d >= (fe.inicio || '') && d <= (fe.fim || '')
       ).length;
-      const porStatus = (estado.funcionarios || []).filter(f => f.status === 'ferias').length;
+      const porStatus = (estado.funcionarios || []).filter(f => String(f.status || '').toLowerCase() === 'ferias').length;
       return Math.max(porPeriodo, porStatus);
     }
 
@@ -14011,53 +14211,182 @@ function cancelarVendaPendente(id) {
       ).length;
     }
 
-    /** Sincroniza faltas do dia com base no horário da empresa */
+    /** Sincroniza faltas do dia com base nos funcionários do RH + horário da empresa. */
     function sincronizarFaltasHoje() {
+      garantirArraysRh();
       garantirRhAtestados();
       garantirBatePonto();
+      if (!Array.isArray(estado.rhFaltas)) estado.rhFaltas = [];
       const cfg = garantirRhConfig();
       const hojeStr = hoje();
-      // Empresa fechada neste dia da semana: não gera falta
-      if (!empresaAbertaNaData(hojeStr)) return;
+      const resumo = {
+        ok: false,
+        motivo: '',
+        geradas: 0,
+        atualizadas: 0,
+        removidas: 0,
+        totalTrabalhadores: 0,
+        comPonto: 0,
+        aposFechamento: false,
+        horaAgora: agoraHoraLocal(),
+        horaEntrada: cfg.horaEntrada,
+        horaFechamento: cfg.horaFechamento,
+        nomesSemPonto: []
+      };
+
+      if (!empresaAbertaNaData(hojeStr)) {
+        const dias = rotuloDiasAbertos(cfg.diasAbertos);
+        resumo.motivo = 'Hoje a empresa está marcada como fechada no RH (dias abertos: ' + dias + '). Marque o dia de hoje e clique em Salvar horário.';
+        window._ultimaSyncFaltas = resumo;
+        return resumo;
+      }
+
       const agoraMin = horaParaMinutos(agoraHoraLocal());
-      const minEntrada = horaParaMinutos(cfg.horaEntrada);
-      const minFecha = horaParaMinutos(cfg.horaFechamento);
-      if (agoraMin == null || minEntrada == null || minFecha == null) return;
-      // Antes da abertura: não gera falta
-      if (agoraMin < minEntrada) return;
+      let minEntrada = horaParaMinutos(cfg.horaEntrada);
+      let minFecha = horaParaMinutos(cfg.horaFechamento);
+      if (minEntrada == null) minEntrada = 8 * 60;
+      if (minFecha == null) minFecha = 18 * 60;
+      if (agoraMin == null) {
+        resumo.motivo = 'Não foi possível ler a hora atual do aparelho.';
+        window._ultimaSyncFaltas = resumo;
+        return resumo;
+      }
+
+      if (agoraMin < minEntrada) {
+        resumo.motivo = 'Ainda não chegou o horário de abertura (' + (cfg.horaEntrada || '—') + '). Agora são ' + agoraHoraLocal() + '.';
+        window._ultimaSyncFaltas = resumo;
+        return resumo;
+      }
 
       const comPonto = idsComPontoHoje();
-      const usuarios = usuariosQueDevemBaterPonto();
+      const trabalhadores = usuariosQueDevemBaterPonto();
+      resumo.totalTrabalhadores = trabalhadores.length;
+      resumo.comPonto = trabalhadores.filter(u => comPonto.has(chaveFuncionarioRh(u))).length;
       const aposFechamento = agoraMin >= minFecha;
+      resumo.aposFechamento = aposFechamento;
 
-      usuarios.forEach(u => {
-        const userKey = String(u.id || u.login || '');
+      let mudou = false;
+      let puladosStatus = 0; // inativo / afastado / férias (status)
+      let puladosFerias = 0;
+      let puladosAtestado = 0;
+
+      // Limpa faltas abertas de quem NÃO deve ser cobrado (status ou atestado/férias)
+      (estado.funcionarios || []).forEach(f => {
+        if (!f) return;
+        garantirIdFuncionarioRh(f);
+        const userKey = chaveFuncionarioRh(f);
         if (!userKey) return;
-        if (comPonto.has(userKey)) return;
-        if (atestadoAtivoNaData(userKey, hojeStr)) return;
-        // Já tem falta registrada hoje?
+        let dispensa = false;
+        if (statusDispensaFalta(f.status)) { dispensa = true; puladosStatus++; }
+        else if (emFeriasHoje(userKey, hojeStr)) { dispensa = true; puladosFerias++; }
+        else if (emAfastamentoHoje(userKey, hojeStr)) { dispensa = true; puladosStatus++; }
+        else if (atestadoAtivoNaData(userKey, hojeStr)) { dispensa = true; puladosAtestado++; }
+        if (dispensa) {
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+        }
+      });
+
+      if (!trabalhadores.length) {
+        const totalCad = (estado.funcionarios || []).length;
+        resumo.motivo = totalCad
+          ? ('Há ' + totalCad + ' funcionário(s) no RH, mas nenhum ativo para ponto (inativo, afastado ou férias).')
+          : 'Não há funcionários cadastrados no RH. Cadastre em RH → Funcionários com status Ativo.';
+        if (mudou) { try { salvar(true); } catch (e) {} }
+        window._ultimaSyncFaltas = resumo;
+        return resumo;
+      }
+
+      const novoStatus = aposFechamento ? 'pendente' : 'em_andamento';
+
+      trabalhadores.forEach(u => {
+        garantirIdFuncionarioRh(u);
+        const userKey = chaveFuncionarioRh(u);
+        if (!userKey) return;
+        const nome = (u.nome || '').trim() || userKey;
+
+        // Segurança extra: nunca gera falta se status mudou
+        if (statusDispensaFalta(u.status)) {
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+          return;
+        }
+
+        if (comPonto.has(userKey)) {
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+          return;
+        }
+
+        if (emFeriasHoje(userKey, hojeStr)) {
+          puladosFerias++;
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+          return;
+        }
+        if (emAfastamentoHoje(userKey, hojeStr)) {
+          puladosStatus++;
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+          return;
+        }
+        if (atestadoAtivoNaData(userKey, hojeStr)) {
+          puladosAtestado++;
+          const n = limparFaltasAbertasFuncionario(userKey, hojeStr);
+          if (n > 0) { resumo.removidas += n; mudou = true; }
+          return;
+        }
+
+        resumo.nomesSemPonto.push(nome);
+
         let falta = (estado.rhFaltas || []).find(f =>
-          String(f.usuarioId) === userKey && f.data === hojeStr && f.status !== 'cancelada'
+          f.data === hojeStr &&
+          f.status !== 'cancelada' &&
+          (String(f.usuarioId) === userKey || String(f.funcionarioId || '') === userKey)
         );
-        const novoStatus = aposFechamento ? 'pendente' : 'em_andamento';
+
         if (falta) {
-          // Não sobrescreve se já aprovada/justificada
           if (falta.status === 'aprovada' || falta.status === 'justificada') return;
-          if (falta.status !== novoStatus) {
-            falta.status = novoStatus;
-          }
+          let alt = false;
+          if (falta.status !== novoStatus) { falta.status = novoStatus; alt = true; }
+          if (!falta.funcionarioId) { falta.funcionarioId = userKey; alt = true; }
+          if (!falta.usuarioNome || falta.usuarioNome === userKey) { falta.usuarioNome = nome; alt = true; }
+          if (alt) { resumo.atualizadas++; mudou = true; }
         } else {
           estado.rhFaltas.unshift({
             id: uid(),
             usuarioId: userKey,
-            usuarioNome: u.nome || u.login || userKey,
+            funcionarioId: userKey,
+            usuarioNome: nome,
             data: hojeStr,
             status: novoStatus,
             obs: '',
             criadoEm: new Date().toISOString()
           });
+          resumo.geradas++;
+          mudou = true;
         }
       });
+
+      resumo.ok = true;
+      resumo.puladosStatus = puladosStatus;
+      resumo.puladosFerias = puladosFerias;
+      resumo.puladosAtestado = puladosAtestado;
+      if (!resumo.geradas && !resumo.atualizadas) {
+        if (resumo.comPonto >= resumo.totalTrabalhadores && resumo.totalTrabalhadores > 0) {
+          resumo.motivo = 'Todos os ' + resumo.totalTrabalhadores + ' funcionário(s) ativo(s) já registraram ponto hoje.';
+        } else if ((puladosStatus + puladosFerias + puladosAtestado) > 0 && !resumo.nomesSemPonto.length) {
+          resumo.motivo = 'Ninguém em falta (dispensados: status férias/afastado/inativo, período de férias ou atestado).';
+        } else if (resumo.nomesSemPonto.length) {
+          resumo.motivo = 'Sem ponto: ' + resumo.nomesSemPonto.join(', ') + '. Use "Gerar faltas agora" se a lista continuar vazia.';
+        }
+      }
+
+      if (mudou) {
+        try { salvar(true); } catch (e) { console.warn(e); }
+      }
+      window._ultimaSyncFaltas = resumo;
+      return resumo;
     }
 
     function preencherFormHorarioRh() {
@@ -14093,11 +14422,13 @@ function cancelarVendaPendente(id) {
         return;
       }
       const cfg = garantirRhConfig();
-      const he = (document.getElementById('rh-cfg-hora-entrada')?.value || '').trim();
+      const heRaw = (document.getElementById('rh-cfg-hora-entrada')?.value || '').trim();
+      const hfRaw = (document.getElementById('rh-cfg-hora-fechamento')?.value || '').trim();
+      const he = normalizarHoraHHMM(heRaw) || heRaw;
+      const hf = normalizarHoraHHMM(hfRaw) || hfRaw;
       const tol = parseInt(document.getElementById('rh-cfg-tolerancia')?.value, 10);
-      const hf = (document.getElementById('rh-cfg-hora-fechamento')?.value || '').trim();
-      if (!he) { toast('Informe o horário de abertura', 'error'); return; }
-      if (!hf) { toast('Informe o horário de fechamento', 'error'); return; }
+      if (!he || horaParaMinutos(he) == null) { toast('Informe o horário de abertura válido', 'error'); return; }
+      if (!hf || horaParaMinutos(hf) == null) { toast('Informe o horário de fechamento válido', 'error'); return; }
       const dias = Array.from(document.querySelectorAll('.rh-dia-aberto:checked')).map(el => Number(el.value));
       if (!dias.length) { toast('Marque pelo menos um dia em que a empresa abre', 'error'); return; }
       cfg.horaEntrada = he;
@@ -14108,9 +14439,27 @@ function cancelarVendaPendente(id) {
       registrarLog('Configurar horário de ponto', he + '–' + hf + ' · tol. ' + cfg.toleranciaMin + ' min · dias ' + rotuloDiasAbertos(dias), 'rh');
       salvar();
       preencherFormHorarioRh();
-      sincronizarFaltasHoje();
-      renderRhResumo();
-      toast('Horário de ponto salvo!', 'success');
+
+      const dow = new Date().getDay();
+      if (!dias.map(Number).includes(dow)) {
+        const nomes = { 0: 'Domingo', 1: 'Segunda', 2: 'Terça', 3: 'Quarta', 4: 'Quinta', 5: 'Sexta', 6: 'Sábado' };
+        toast('⚠️ Hoje é ' + (nomes[dow] || '') + ' e esse dia NÃO está marcado como aberto. Faltas NÃO serão geradas hoje. Marque o dia e salve de novo.', 'error');
+      }
+
+      const sync = sincronizarFaltasHoje() || {};
+      try { renderRhResumo(); } catch (e) {}
+      try { renderRhFaltas(); } catch (e) {}
+      try { renderRhFaltasMes(); } catch (e) {}
+
+      if (sync.geradas > 0) {
+        toast('Horário salvo · ' + sync.geradas + ' falta(s) gerada(s) automaticamente', 'success');
+      } else if (sync.atualizadas > 0) {
+        toast('Horário salvo · faltas atualizadas (' + sync.atualizadas + ')', 'success');
+      } else if (sync.motivo) {
+        toast('Horário salvo. ' + sync.motivo, 'warning');
+      } else {
+        toast('Horário de ponto salvo!', 'success');
+      }
     }
 
     function preencherSelectUsuariosRh(selectId, incluirVazio) {
@@ -14123,10 +14472,10 @@ function cancelarVendaPendente(id) {
       html += users.map(u =>
         '<option value="' + escaparHtmlSimples(String(u.id || u.login || '')) + '">' +
         escaparHtmlSimples(u.nome || u.login || '—') +
-        (u.login ? ' (@' + escaparHtmlSimples(u.login) + ')' : '') +
+        (u.cargo ? ' · ' + escaparHtmlSimples(u.cargo) : (u.login ? ' (@' + escaparHtmlSimples(u.login) + ')' : '')) +
         '</option>'
       ).join('');
-      sel.innerHTML = html || '<option value="">Nenhum usuário</option>';
+      sel.innerHTML = html || '<option value="">Nenhum funcionário no RH</option>';
       if (prev) sel.value = prev;
     }
 
@@ -14181,11 +14530,13 @@ function cancelarVendaPendente(id) {
       if (!usuarioId) { toast('Selecione o funcionário', 'error'); return; }
       if (!inicio || !fim) { toast('Informe início e data de retorno', 'error'); return; }
       if (fim < inicio) { toast('A data de retorno deve ser após o início', 'error'); return; }
-      const u = (estado.usuarios || []).find(x => String(x.id || x.login) === String(usuarioId));
-      const nome = u ? (u.nome || u.login) : usuarioId;
+      const uFunc = (estado.funcionarios || []).find(x => String(x.id) === String(usuarioId));
+      const uSys = (estado.usuarios || []).find(x => String(x.id || x.login) === String(usuarioId));
+      const nome = (uFunc && uFunc.nome) || (uSys && (uSys.nome || uSys.login)) || usuarioId;
       estado.rhAtestados.unshift({
         id: uid(),
         usuarioId,
+        funcionarioId: uFunc ? uFunc.id : usuarioId,
         usuarioNome: nome,
         inicio,
         fim,
@@ -14222,16 +14573,72 @@ function cancelarVendaPendente(id) {
       toast('Atestado removido');
     }
 
+    function atualizarDiagnosticoFaltas(sync) {
+      const box = document.getElementById('rh-faltas-diagnostico');
+      if (!box) return;
+      sync = sync || window._ultimaSyncFaltas || {};
+      const cfg = garantirRhConfig();
+      const parts = [];
+      parts.push('<strong>Agora:</strong> ' + (sync.horaAgora || agoraHoraLocal()));
+      parts.push('<strong>Abertura:</strong> ' + (cfg.horaEntrada || '—'));
+      parts.push('<strong>Fechamento:</strong> ' + (cfg.horaFechamento || '—'));
+      parts.push('<strong>Funcionários ativos RH:</strong> ' + (sync.totalTrabalhadores != null ? sync.totalTrabalhadores : '—'));
+      parts.push('<strong>Já bateram ponto:</strong> ' + (sync.comPonto != null ? sync.comPonto : '—'));
+      parts.push(sync.aposFechamento ? '<strong>Modo:</strong> após fechamento (para aprovar)' : '<strong>Modo:</strong> em andamento');
+      if (sync.geradas) parts.push('<strong style="color:#b45309;">Geradas agora:</strong> ' + sync.geradas);
+      if (sync.motivo) parts.push('<span style="color:#b45309;">' + sync.motivo + '</span>');
+      box.innerHTML = parts.join(' · ');
+      box.style.display = 'block';
+    }
+
+    function forcarGerarFaltasHoje() {
+      const sync = sincronizarFaltasHoje() || {};
+      try { renderRhFaltas(); } catch (e) {}
+      try { renderRhFaltasMes(); } catch (e) {}
+      try { renderRhResumo(); } catch (e) {}
+      const n = (estado.rhFaltas || []).filter(f => f.status === 'em_andamento' || f.status === 'pendente').length;
+      if ((sync.geradas || 0) > 0 || (sync.atualizadas || 0) > 0) {
+        toast((sync.geradas || 0) + ' falta(s) gerada(s), ' + (sync.atualizadas || 0) + ' atualizada(s). Na lista: ' + n, 'success');
+      } else if (sync.motivo) {
+        toast(sync.motivo, 'warning');
+      } else if (n > 0) {
+        toast('Há ' + n + ' falta(s) na lista', 'success');
+      } else {
+        toast('Nenhuma falta gerada. Veja o diagnóstico acima da tabela (funcionários RH / ponto / horário).', 'warning');
+      }
+    }
+
     function renderRhFaltas() {
       garantirRhAtestados();
-      sincronizarFaltasHoje();
+      const sync = sincronizarFaltasHoje() || window._ultimaSyncFaltas || {};
+      try { atualizarDiagnosticoFaltas(sync); } catch (e) {}
       const tbody = document.getElementById('lista-rh-faltas');
       if (!tbody) return;
+      // Lista principal: em andamento + pendentes (para aprovar). Inclui de qualquer data recente.
       const lista = (estado.rhFaltas || []).slice()
-        .filter(f => f.status !== 'cancelada')
+        .filter(f => {
+          const st = f.status || '';
+          return st === 'em_andamento' || st === 'pendente';
+        })
         .sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')));
+
+      // Abre a seção automaticamente se houver faltas
+      // Lista fica na aba Férias/Afast. (seção faltas); não força abrir aqui
+
       if (!lista.length) {
-        tbody.innerHTML = '<tr><td colspan="5" class="empty"><div class="icon">✅</div>Nenhuma falta em andamento ou pendente.</td></tr>';
+        const motivo = (sync && sync.motivo) ? String(sync.motivo) : '';
+        const cfg = garantirRhConfig();
+        const extra = !motivo
+          ? ('Horário: entrada ' + (cfg.horaEntrada || '—') + ' · fechamento ' + (cfg.horaFechamento || '—') +
+             ' · agora ' + agoraHoraLocal() +
+             (sync && sync.totalTrabalhadores != null ? (' · funcionários RH: ' + sync.totalTrabalhadores + ' (com ponto: ' + (sync.comPonto || 0) + ')') : ''))
+          : '';
+        tbody.innerHTML =
+          '<tr><td colspan="5" class="empty">' +
+            '<div class="icon">✅</div>Nenhuma falta em andamento ou pendente.' +
+            (motivo ? ('<div style="margin-top:0.55rem;font-size:0.84rem;color:var(--text-muted);line-height:1.45;max-width:520px;margin-left:auto;margin-right:auto;">' + motivo + '</div>') : '') +
+            (extra ? ('<div style="margin-top:0.4rem;font-size:0.78rem;color:var(--text-muted);">' + extra + '</div>') : '') +
+          '</td></tr>';
         return;
       }
       const labels = {
@@ -14746,10 +15153,19 @@ function cancelarVendaPendente(id) {
         estado.funcionarios.unshift(Object.assign({ id: uid(), criadoEm: new Date().toISOString() }, dados));
         registrarLog('Novo funcionário', nome + ' · ' + cargo + ' · CB ' + codigoBarras, 'rh');
       }
-      salvar();
+      // Se status dispensa falta (férias / afastado / inativo), remove faltas abertas de hoje
+      try {
+        if (typeof statusDispensaFalta === 'function' && statusDispensaFalta(dados.status)) {
+          const fSalvo = id ? getFuncionario(id) : (estado.funcionarios || [])[0];
+          const key = fSalvo ? chaveFuncionarioRh(fSalvo) : '';
+          if (key) limparFaltasAbertasFuncionario(key, hoje());
+        }
+      } catch (e) {}
+      salvar(true);
       fecharModalFuncionario();
       renderRhFuncionarios();
       renderRhResumo();
+      try { renderRhFaltas(); } catch (e) {}
       preencherSelectsRhFuncionarios();
       toast('Funcionário salvo!', 'success');
     }
@@ -15719,6 +16135,31 @@ function cancelarVendaPendente(id) {
     function renderRhPonto() { renderRhLogPontos(); }
 
     // --- Férias ---
+
+    function abrirSecaoRhFerias(id) {
+      const menu = document.getElementById('rh-ferias-menu');
+      if (menu) menu.classList.add('hidden');
+      document.querySelectorAll('.rh-ferias-secao').forEach(el => el.classList.add('hidden'));
+      const alvo = document.getElementById('rh-secao-' + id);
+      if (alvo) alvo.classList.remove('hidden');
+      try {
+        if (id === 'ferias') renderRhFerias();
+        else if (id === 'afastamentos') renderRhAfastamentos();
+        else if (id === 'atestados') renderRhAtestados();
+        else if (id === 'faltas') renderRhFaltas();
+      } catch (e) { console.warn(e); }
+      try {
+        const page = document.getElementById('page-rh');
+        if (page) page.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } catch (e) {}
+    }
+
+    function voltarMenuRhFerias() {
+      document.querySelectorAll('.rh-ferias-secao').forEach(el => el.classList.add('hidden'));
+      const menu = document.getElementById('rh-ferias-menu');
+      if (menu) menu.classList.remove('hidden');
+    }
+
     function calcularDiasFeriasRh() {
       const ini = document.getElementById('rh-ferias-inicio')?.value;
       const fim = document.getElementById('rh-ferias-fim')?.value;
@@ -15808,10 +16249,18 @@ function cancelarVendaPendente(id) {
         if (inicio <= h && fim >= h) f.status = 'ferias';
       }
       if (f && status === 'gozada' && f.status === 'ferias') f.status = 'ativo';
-      salvar();
+      // Em férias no período de hoje: não pode ficar em falta
+      try {
+        const h = hoje();
+        if (status !== 'cancelada' && inicio <= h && fim >= h) {
+          limparFaltasAbertasFuncionario(funcionarioId, h);
+        }
+      } catch (e) {}
+      salvar(true);
       fecharModalRhFerias();
       renderRhFerias();
       renderRhResumo();
+      try { renderRhFaltas(); } catch (e) {}
       renderRhFuncionarios();
       toast('Férias salvas!', 'success');
     }
@@ -15825,6 +16274,165 @@ function cancelarVendaPendente(id) {
       renderRhFerias();
       renderRhResumo();
       toast('Registro excluído');
+    }
+
+    // --- Afastamentos (multi-dia: atestado longo, licença, etc.) ---
+    function calcularDiasAfastamentoRh() {
+      const ini = document.getElementById('rh-afast-inicio')?.value;
+      const fim = document.getElementById('rh-afast-fim')?.value;
+      const el = document.getElementById('rh-afast-dias');
+      if (!el) return;
+      if (!ini || !fim) { el.value = ''; return; }
+      const d = diasEntre(ini, fim);
+      el.value = d >= 0 ? (d + 1) : '';
+    }
+
+    function renderRhAfastamentos() {
+      garantirArraysRh();
+      let lista = (estado.rhAfastamentos || []).slice();
+      lista.sort((a, b) => String(b.inicio || '').localeCompare(String(a.inicio || '')));
+      const tbody = document.getElementById('lista-rh-afastamentos');
+      if (!tbody) return;
+      if (!lista.length) {
+        tbody.innerHTML = '<tr><td colspan="8" class="empty"><div class="icon">🏥</div>Nenhum afastamento registrado.</td></tr>';
+        return;
+      }
+      const labelsStatus = { ativo: 'Em afastamento', encerrado: 'Encerrado', cancelado: 'Cancelado' };
+      const classes = { ativo: 'aberto', encerrado: 'ok', cancelado: 'baixo' };
+      const labelsMotivo = { atestado: 'Atestado médico', licenca: 'Licença', acidente: 'Acidente de trabalho', outros: 'Outros' };
+      const podeEd = podeEditarModulo('rh');
+      const podeEx = podeExcluirModulo('rh');
+      tbody.innerHTML = lista.map(a => `
+        <tr>
+          <td><strong>${escaparHtmlSimples(nomeFuncionario(a.funcionarioId))}</strong></td>
+          <td>${formatarData(a.inicio)}</td>
+          <td>${formatarData(a.fim)}</td>
+          <td>${a.dias != null ? a.dias : '—'}</td>
+          <td>${escaparHtmlSimples(labelsMotivo[a.motivo] || a.motivo || '—')}</td>
+          <td><span class="status ${classes[a.status] || 'aberto'}">${labelsStatus[a.status] || a.status}</span></td>
+          <td style="font-size:0.82rem;">${escaparHtmlSimples(a.obs || '—')}</td>
+          <td class="actions-cell">
+            ${podeEd ? '<button class="btn btn-sm btn-secondary" onclick="abrirModalRhAfastamento(\'' + a.id + '\')">✏️</button>' : ''}
+            ${podeEx ? '<button class="btn btn-sm btn-danger" onclick="excluirRhAfastamento(\'' + a.id + '\')">🗑️</button>' : ''}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function abrirModalRhAfastamento(id) {
+      if (!exigirPodeEditar('rh')) return;
+      preencherSelectsRhFuncionarios();
+      const a = id ? (estado.rhAfastamentos || []).find(x => x.id === id) : null;
+      document.getElementById('rh-afast-id').value = id || '';
+      document.getElementById('modal-rh-afastamento-titulo').textContent = a ? 'Editar afastamento' : 'Registrar afastamento';
+      document.getElementById('rh-afast-funcionario').value = a ? (a.funcionarioId || '') : '';
+      document.getElementById('rh-afast-inicio').value = a ? (a.inicio || '') : '';
+      document.getElementById('rh-afast-fim').value = a ? (a.fim || '') : '';
+      document.getElementById('rh-afast-dias').value = a && a.dias != null ? a.dias : '';
+      document.getElementById('rh-afast-motivo').value = a ? (a.motivo || 'atestado') : 'atestado';
+      document.getElementById('rh-afast-status').value = a ? (a.status || 'ativo') : 'ativo';
+      document.getElementById('rh-afast-obs').value = a ? (a.obs || '') : '';
+      if (!a) calcularDiasAfastamentoRh();
+      document.getElementById('modal-rh-afastamento').classList.add('show');
+    }
+
+    function fecharModalRhAfastamento() {
+      const m = document.getElementById('modal-rh-afastamento');
+      if (m) m.classList.remove('show');
+    }
+
+    function salvarRhAfastamento() {
+      if (!exigirPodeEditar('rh')) return;
+      garantirArraysRh();
+      const id = document.getElementById('rh-afast-id').value;
+      const funcionarioId = document.getElementById('rh-afast-funcionario').value;
+      const inicio = document.getElementById('rh-afast-inicio').value;
+      const fim = document.getElementById('rh-afast-fim').value;
+      const status = document.getElementById('rh-afast-status').value || 'ativo';
+      const motivo = document.getElementById('rh-afast-motivo').value || 'atestado';
+      if (!funcionarioId) { toast('Selecione o funcionário', 'error'); return; }
+      if (!inicio || !fim) { toast('Informe início e fim / retorno', 'error'); return; }
+      if (fim < inicio) { toast('A data fim deve ser após o início', 'error'); return; }
+      calcularDiasAfastamentoRh();
+      const dias = parseInt(document.getElementById('rh-afast-dias').value, 10) || (diasEntre(inicio, fim) + 1);
+      const dados = {
+        funcionarioId, inicio, fim, dias, status, motivo,
+        obs: (document.getElementById('rh-afast-obs').value || '').trim()
+      };
+      if (id) {
+        const reg = estado.rhAfastamentos.find(x => x.id === id);
+        if (reg) Object.assign(reg, dados);
+        registrarLog('Editar afastamento', nomeFuncionario(funcionarioId), 'rh');
+      } else {
+        estado.rhAfastamentos.unshift(Object.assign({ id: uid(), criadoEm: new Date().toISOString() }, dados));
+        registrarLog('Registrar afastamento', nomeFuncionario(funcionarioId) + ' · ' + formatarData(inicio) + '–' + formatarData(fim), 'rh');
+      }
+      // Status do funcionário conforme o período
+      const f = getFuncionario(funcionarioId);
+      const h = hoje();
+      if (f) {
+        if (status === 'ativo' && inicio <= h && fim >= h) {
+          f.status = 'afastado';
+        } else if ((status === 'encerrado' || status === 'cancelado') && f.status === 'afastado') {
+          // Só volta a ativo se não houver outro afastamento ativo cobrindo hoje
+          const ainda = (estado.rhAfastamentos || []).some(a =>
+            a.id !== (id || '') &&
+            a.status === 'ativo' &&
+            String(a.funcionarioId) === String(funcionarioId) &&
+            (a.inicio || '') <= h && (a.fim || '') >= h
+          );
+          if (!ainda) f.status = 'ativo';
+        }
+      }
+      // Limpa faltas abertas no período
+      try {
+        if (status === 'ativo' || status === 'encerrado') {
+          let d = inicio;
+          while (d && d <= fim) {
+            limparFaltasAbertasFuncionario(funcionarioId, d);
+            // avança 1 dia
+            const p = d.split('-').map(Number);
+            const dt = new Date(p[0], p[1] - 1, p[2] + 1);
+            d = dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+            if (d > fim) break;
+          }
+        }
+        limparFaltasAbertasFuncionario(funcionarioId, h);
+      } catch (e) {}
+      salvar(true);
+      fecharModalRhAfastamento();
+      renderRhAfastamentos();
+      renderRhFerias();
+      renderRhResumo();
+      try { renderRhFaltas(); } catch (e) {}
+      renderRhFuncionarios();
+      toast('Afastamento salvo — no período não gera falta', 'success');
+    }
+
+    function excluirRhAfastamento(id) {
+      if (!exigirPodeExcluir('rh')) return;
+      if (!confirm('Excluir este afastamento?')) return;
+      const reg = (estado.rhAfastamentos || []).find(x => x.id === id);
+      estado.rhAfastamentos = (estado.rhAfastamentos || []).filter(x => x.id !== id);
+      // Se estava afastado só por este registro, volta a ativo
+      try {
+        if (reg && reg.funcionarioId) {
+          const f = getFuncionario(reg.funcionarioId);
+          const h = hoje();
+          const ainda = (estado.rhAfastamentos || []).some(a =>
+            a.status === 'ativo' &&
+            String(a.funcionarioId) === String(reg.funcionarioId) &&
+            (a.inicio || '') <= h && (a.fim || '') >= h
+          );
+          if (f && f.status === 'afastado' && !ainda) f.status = 'ativo';
+        }
+      } catch (e) {}
+      registrarLog('Excluir afastamento', id, 'rh');
+      salvar(true);
+      renderRhAfastamentos();
+      renderRhResumo();
+      renderRhFuncionarios();
+      toast('Afastamento removido');
     }
 
     // --- Pagamentos ---
@@ -16822,6 +17430,49 @@ function cancelarVendaPendente(id) {
 
 
     // ===================== INIT =====================
+    let _faltasAutoTimer = null;
+    let _faltasUltimaAssinatura = '';
+
+    function assinaturaFaltasAbertas() {
+      return (estado.rhFaltas || [])
+        .filter(f => f && (f.status === 'em_andamento' || f.status === 'pendente'))
+        .map(f => f.id + ':' + f.status + ':' + (f.usuarioId || ''))
+        .sort()
+        .join('|');
+    }
+
+    /** Roda a cada poucos segundos: gera/atualiza faltas sozinho quando passa o horário */
+    function tickFaltasAutomaticas() {
+      try {
+        if (typeof usuarioAtual === 'undefined' || !usuarioAtual) return;
+        if (document.getElementById('app') && document.getElementById('app').classList.contains('hidden')) return;
+        const antes = assinaturaFaltasAbertas();
+        const sync = sincronizarFaltasHoje() || {};
+        const depois = assinaturaFaltasAbertas();
+        if (antes !== depois) {
+          try { renderRhFaltas(); } catch (e) {}
+          try { renderRhFaltasMes(); } catch (e) {}
+          try {
+            // Atualiza alertas do resumo se estiver na tela
+            if (typeof _rhAbaAtual !== 'undefined' && _rhAbaAtual === 'resumo') renderRhResumo();
+          } catch (e) {}
+          if (sync.geradas > 0) {
+            toast(sync.geradas + ' falta(s) registrada(s) automaticamente', 'warning');
+          }
+        }
+        _faltasUltimaAssinatura = depois;
+      } catch (e) {
+        console.warn('tickFaltasAutomaticas', e);
+      }
+    }
+
+    function iniciarMonitorFaltas() {
+      try { if (_faltasAutoTimer) clearInterval(_faltasAutoTimer); } catch (e) {}
+      _faltasAutoTimer = setInterval(tickFaltasAutomaticas, 15000); // 15s
+      // primeira passagem rápida
+      setTimeout(tickFaltasAutomaticas, 2000);
+    }
+
     async function init() {
       await carregar();
       try { await carregarEAplicarTextosLogin(); } catch (e) {}
@@ -16832,10 +17483,18 @@ function cancelarVendaPendente(id) {
         document.getElementById('app').style.display = 'none';
         mostrarAbaLogin();
         try { atualizarUiModoTeste(); } catch (e) {}
+      } else {
+        try { iniciarMonitorFaltas(); } catch (e) {}
       }
       const prazoEl = document.getElementById('venda-prazo');
       if (prazoEl) prazoEl.value = adicionarDiasDataISO(hoje(), 7);
     }
+
+    // Também inicia o monitor após login bem-sucedido (se a função existir no fluxo)
+    const _iniciarMonitorFaltasOriginal = typeof iniciarMonitorFaltas === 'function' ? iniciarMonitorFaltas : null;
+    try {
+      const _oldFazerLogin = typeof fazerLogin === 'function' ? fazerLogin : null;
+    } catch (e) {}
 
     init();
   </script>
