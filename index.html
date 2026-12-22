@@ -1814,6 +1814,7 @@
         <button class="btn btn-primary" onclick="fazerLogin()">Entrar no sistema</button>
         <button type="button" class="btn btn-demo" onclick="iniciarDemonstracao()">
           👀 Ver demonstração — sem criar conta
+
         </button>
       </div>
 
@@ -1926,6 +1927,14 @@
           </p>
           <button type="button" class="btn btn-secondary" style="width:100%;" onclick="voltarFormAssinar()">Novo pedido</button>
         </div>
+      </div>
+
+      <!-- Suporte sempre visível na tela de login -->
+      <div id="login-suporte-rodape" style="margin-top:1.1rem;padding-top:0.95rem;border-top:1px solid #eef0f5;text-align:center;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="falarComSuporteLogin()" style="width:100%;padding:0.7rem;border-radius:12px;font-weight:650;font-size:0.88rem;background:#ecfdf5;color:#065f46;border:1.5px solid #a7f3d0;">
+          💬 Falar com o suporte
+        </button>
+        <p style="font-size:0.72rem;color:#9ca3af;margin-top:0.45rem;line-height:1.4;">Dúvidas, acesso ou pagamento — fale conosco no WhatsApp</p>
       </div>
 
       <!-- Rodapé de licença/sync oculto para a tela inicial não precisar rolar -->
@@ -10301,6 +10310,17 @@
     function ligarDemoContato() {
       const num = String(TELEFONE_CONTATO_DEMO).replace(/\D/g, '');
       window.open('https://wa.me/55' + num, '_blank');
+    }
+
+    /** Contato de suporte a partir da tela de login (sem precisar estar logado) */
+    function falarComSuporteLogin() {
+      const num = String(TELEFONE_CONTATO_DEMO || '').replace(/\D/g, '');
+      if (!num) {
+        toast('Telefone de suporte não configurado', 'error');
+        return;
+      }
+      const msg = 'Olá! Preciso de suporte no Site de Gestão.';
+      window.open('https://wa.me/55' + num + '?text=' + encodeURIComponent(msg), '_blank');
     }
 
     async function verificarSessao() {
