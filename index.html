@@ -51,7 +51,7 @@
       text-size-adjust: 100%;
     }
 
-    /* ===== LOGIN (visual descolado / split) ===== */
+    /* ===== LOGIN ZAFYR STYLE ===== */
     #tela-login {
       position: fixed;
       inset: 0;
@@ -59,7 +59,7 @@
       overflow-y: auto;
       overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
-      background: #0a0e1a;
+      background: #050b1a;
       display: flex;
       align-items: stretch;
       justify-content: center;
@@ -77,18 +77,19 @@
       z-index: 2;
     }
 
-    /* Painel esquerdo — marca */
+    /* Painel esquerdo — marca Zafyr */
     .login-brand {
       display: none;
-      flex: 1.05;
+      flex: 1.15;
       position: relative;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 80% 60% at 20% 20%, rgba(90, 110, 180, 0.35), transparent 55%),
-        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(201, 168, 76, 0.12), transparent 50%),
-        linear-gradient(160deg, #0c1222 0%, #151d35 45%, #1a2544 100%);
+        radial-gradient(ellipse 70% 50% at 15% 10%, rgba(0, 180, 255, 0.22), transparent 55%),
+        radial-gradient(ellipse 50% 40% at 85% 70%, rgba(37, 99, 235, 0.25), transparent 50%),
+        radial-gradient(ellipse 40% 30% at 50% 100%, rgba(56, 189, 248, 0.12), transparent 50%),
+        linear-gradient(155deg, #06101f 0%, #0a1628 40%, #0d1b33 70%, #0a1424 100%);
       color: #fff;
-      padding: 3rem 3.2rem;
+      padding: 2.5rem 2.8rem 2rem;
       flex-direction: column;
       justify-content: space-between;
     }
@@ -98,23 +99,24 @@
       position: absolute;
       inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
-      background-size: 56px 56px;
-      mask-image: radial-gradient(ellipse 90% 80% at 40% 40%, #000 10%, transparent 70%);
-      -webkit-mask-image: radial-gradient(ellipse 90% 80% at 40% 40%, #000 10%, transparent 70%);
+        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, #000 15%, transparent 75%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 30% 30%, #000 15%, transparent 75%);
       pointer-events: none;
     }
 
     .login-brand::after {
       content: '';
       position: absolute;
-      inset: 0;
-      opacity: 0.28;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-      background-size: 160px 160px;
-      mix-blend-mode: overlay;
+      top: 8%;
+      right: -5%;
+      width: 55%;
+      height: 55%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.18) 0%, transparent 70%);
       pointer-events: none;
+      filter: blur(40px);
     }
 
     .login-brand-top {
@@ -122,53 +124,86 @@
       z-index: 1;
     }
 
-    .login-brand-badge {
-      display: inline-flex;
+    .login-brand-header {
+      display: flex;
       align-items: center;
-      gap: 0.5rem;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 999px;
-      padding: 0.4rem 0.85rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      margin-bottom: 2rem;
-      backdrop-filter: blur(8px);
-      white-space: nowrap;
-      max-width: 100%;
+      gap: 0.85rem;
+      margin-bottom: 1.75rem;
+      flex-wrap: wrap;
     }
 
-    /* Bolinha dourada — só o primeiro span (não o texto do badge) */
-    .login-brand-badge > span:first-child {
-      width: 8px;
-      height: 8px;
-      min-width: 8px;
-      border-radius: 50%;
-      background: #c9a84c;
-      box-shadow: 0 0 10px rgba(201,168,76,0.7);
-      flex-shrink: 0;
+    .login-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
     }
 
-    .login-brand-badge #login-txt-badge {
-      white-space: nowrap;
+    .login-brand-logo-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 50%, #1d4ed8 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.15rem;
+      letter-spacing: -0.05em;
+      box-shadow: 0 8px 28px rgba(14, 165, 233, 0.45), inset 0 1px 0 rgba(255,255,255,0.25);
+      position: relative;
       overflow: hidden;
-      text-overflow: ellipsis;
-      min-width: 0;
+    }
+    .login-brand-logo-mark::before {
+      content: 'Z';
+      background: linear-gradient(180deg, #fff, #bae6fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+    }
+
+    .login-brand-logo-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .login-brand-logo-text strong {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .login-brand-logo-text span {
+      font-size: 0.72rem;
+      color: rgba(186, 230, 253, 0.75);
+      font-weight: 500;
+    }
+
+    .login-brand-tagline {
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.7);
+      margin-left: auto;
+      font-weight: 500;
+    }
+    .login-brand-tagline em {
+      font-style: normal;
+      color: #38bdf8;
+      font-weight: 700;
+      border-bottom: 2px solid rgba(56, 189, 248, 0.5);
+    }
+
+    .login-brand-badge {
+      display: none;
     }
 
     .login-brand h2 {
-      font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+      font-size: clamp(1.65rem, 2.6vw, 2.25rem);
       font-weight: 800;
-      line-height: 1.2;
-      letter-spacing: -0.04em;
-      margin-bottom: 1rem;
-      max-width: 540px;
-      overflow-wrap: normal;
-      word-break: normal;
+      line-height: 1.22;
+      letter-spacing: -0.035em;
+      margin-bottom: 0.85rem;
+      max-width: 520px;
     }
 
-    /* Cada linha do título (separada por Enter no formulário) */
     .login-brand h2 .login-titulo-linha {
       display: inline;
     }
@@ -180,43 +215,73 @@
 
     .login-brand h2 em {
       font-style: normal;
-      background: linear-gradient(90deg, #e8d48b, #c9a84c);
+      background: linear-gradient(90deg, #7dd3fc, #38bdf8, #0ea5e9);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
     }
 
+    .login-price-highlight {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.35rem;
+      margin: 0.5rem 0 1.1rem;
+      flex-wrap: wrap;
+    }
+    .login-price-highlight .price {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      font-weight: 900;
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .login-price-highlight .period {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+    }
+
     .login-brand p.lead {
-      font-size: 1rem;
-      line-height: 1.6;
-      color: rgba(255,255,255,0.65);
-      max-width: 360px;
-      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: rgba(255,255,255,0.62);
+      max-width: 400px;
+      margin-bottom: 1.5rem;
     }
 
     .login-brand-features {
       list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
       position: relative;
       z-index: 1;
+      max-width: 480px;
     }
 
     .login-brand-features li {
       display: flex;
       align-items: center;
-      gap: 0.7rem;
-      font-size: 0.9rem;
-      color: rgba(255,255,255,0.78);
+      gap: 0.6rem;
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.88);
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(56, 189, 248, 0.15);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+      backdrop-filter: blur(8px);
+      font-weight: 500;
     }
 
     .login-brand-features li i {
       width: 32px;
       height: 32px;
-      border-radius: 10px;
-      background: rgba(255,255,255,0.08);
-      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 9px;
+      background: rgba(14, 165, 233, 0.2);
+      border: 1px solid rgba(56, 189, 248, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -225,12 +290,71 @@
       flex-shrink: 0;
     }
 
-    .login-brand-footer {
+    .login-brand-trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem 1.4rem;
+      margin-top: 1.5rem;
       position: relative;
       z-index: 1;
       font-size: 0.78rem;
-      color: rgba(255,255,255,0.4);
-      margin-top: 2.5rem;
+      color: rgba(255,255,255,0.55);
+    }
+    .login-brand-trust span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .login-brand-visual {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+      pointer-events: none;
+    }
+    .login-brand-chart {
+      width: min(280px, 42%);
+      height: 140px;
+      position: absolute;
+      right: 5%;
+      top: 38%;
+      opacity: 0.85;
+      z-index: 0;
+    }
+    .login-brand-chart svg {
+      width: 100%;
+      height: 100%;
+      filter: drop-shadow(0 0 20px rgba(56, 189, 248, 0.4));
+    }
+
+    .login-brand-footer {
+      position: relative;
+      z-index: 1;
+      margin-top: 1.75rem;
+    }
+
+    .login-brand-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      background: linear-gradient(90deg, #0ea5e9, #2563eb);
+      border-radius: 999px;
+      padding: 0.75rem 1.35rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fff;
+      box-shadow: 0 8px 28px rgba(14, 165, 233, 0.4);
+      width: fit-content;
+      max-width: 100%;
+    }
+    .login-brand-cta .rocket { font-size: 1.1rem; }
+    .login-brand-cta em {
+      font-style: normal;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      color: #fef08a;
     }
 
     /* Painel direito — formulário */
@@ -241,9 +365,9 @@
       justify-content: center;
       padding: 2rem 1.25rem 2.5rem;
       background:
-        radial-gradient(ellipse 70% 50% at 90% 10%, rgba(74, 93, 140, 0.18), transparent 50%),
-        radial-gradient(ellipse 50% 40% at 10% 90%, rgba(201, 168, 76, 0.06), transparent 45%),
-        #0f1424;
+        radial-gradient(ellipse 60% 40% at 90% 5%, rgba(14, 165, 233, 0.12), transparent 50%),
+        radial-gradient(ellipse 40% 30% at 10% 95%, rgba(37, 99, 235, 0.08), transparent 45%),
+        #070f1c;
       position: relative;
     }
 
@@ -253,21 +377,21 @@
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
       background-size: 180px 180px;
-      opacity: 0.18;
+      opacity: 0.12;
       mix-blend-mode: overlay;
       pointer-events: none;
     }
 
     .login-box {
-      background: rgba(255, 255, 255, 0.98);
-      border-radius: 24px;
-      padding: 2rem 1.75rem 1.75rem;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 2rem 1.85rem 1.65rem;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       margin: 0;
       box-shadow:
-        0 40px 100px rgba(0, 0, 0, 0.45),
-        0 0 0 1px rgba(255, 255, 255, 0.15);
+        0 32px 80px rgba(0, 0, 0, 0.45),
+        0 0 0 1px rgba(255, 255, 255, 0.08);
       flex-shrink: 0;
       position: relative;
       z-index: 2;
@@ -275,102 +399,151 @@
 
     .login-box .logo {
       text-align: left;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.35rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .login-box .logo .logo-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 1rem;
     }
 
     .login-box .logo .logo-icon {
       width: 48px;
       height: 48px;
-      margin: 0 0 1rem;
+      margin: 0;
       border-radius: 14px;
-      background: linear-gradient(145deg, #2f3e6b 0%, #4a5d8c 55%, #1a2544 100%);
+      background: linear-gradient(145deg, #0ea5e9 0%, #2563eb 55%, #1e40af 100%);
       display: flex;
       align-items: center;
       justify-content: center;
+      font-size: 0;
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.4);
+      position: relative;
+      overflow: hidden;
+    }
+    .login-box .logo .logo-icon::before {
+      content: 'Z';
+      font-size: 1.4rem;
+      font-weight: 900;
+      background: linear-gradient(180deg, #fff, #bae6fd);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.05em;
+    }
+
+    .login-box .logo .logo-name {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .login-box .logo .logo-name strong {
       font-size: 1.35rem;
-      box-shadow: 0 8px 24px rgba(47, 62, 107, 0.35);
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: -0.03em;
+    }
+    .login-box .logo .logo-name span {
+      font-size: 0.72rem;
+      color: #64748b;
+      font-weight: 500;
     }
 
     .login-box .logo h1 {
-      font-size: 1.55rem;
-      color: #0f1424;
-      margin-bottom: 0.3rem;
-      letter-spacing: -0.04em;
+      font-size: 1.4rem;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.03em;
       font-weight: 800;
     }
 
     .login-box .logo p {
-      font-size: 0.88rem;
-      color: #6b7280;
+      font-size: 0.86rem;
+      color: #64748b;
       line-height: 1.45;
     }
 
     .login-tabs {
       display: flex;
-      gap: 0.25rem;
-      margin-bottom: 1.35rem;
-      background: #f1f3f8;
-      padding: 0.28rem;
-      border-radius: 14px;
+      gap: 0.2rem;
+      margin-bottom: 1.25rem;
+      background: #f1f5f9;
+      padding: 0.25rem;
+      border-radius: 12px;
     }
 
     .login-tabs .btn {
       flex: 1;
       min-width: 0;
       margin-top: 0;
-      padding: 0.62rem 0.35rem;
+      padding: 0.58rem 0.3rem;
       font-size: 0.8rem;
-      border-radius: 11px;
+      border-radius: 10px;
       font-weight: 650;
       box-shadow: none;
       letter-spacing: 0.01em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
     }
 
     .login-tabs .btn.btn-secondary {
       background: transparent;
-      color: #6b7280;
+      color: #64748b;
     }
 
     .login-tabs .btn.btn-secondary:hover {
-      background: rgba(255, 255, 255, 0.7);
-      color: #1a1d26;
+      background: rgba(255, 255, 255, 0.8);
+      color: #0f172a;
     }
 
     .login-tabs .btn.btn-primary {
-      background: #1a2544;
+      background: #0f172a;
       color: #fff;
-      box-shadow: 0 4px 14px rgba(26, 37, 68, 0.3);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
     }
 
-    .login-box .form-group { margin-bottom: 1rem; }
+    .login-box .form-group { margin-bottom: 0.95rem; }
 
     .login-box label {
-      display: block;
-      font-size: 0.76rem;
-      font-weight: 650;
-      color: #6b7280;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748b;
       margin-bottom: 0.35rem;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.04em;
       text-transform: uppercase;
+    }
+    .login-box label .lbl-icon {
+      font-size: 0.85rem;
+      opacity: 0.85;
     }
 
     .login-box input, .login-box select {
       width: 100%;
-      padding: 0.8rem 1rem;
-      border: 1.5px solid #e5e8f0;
-      border-radius: 12px;
+      padding: 0.78rem 1rem;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 11px;
       font-size: 0.95rem;
       font-family: inherit;
-      background: #f8f9fc;
+      background: #f8fafc;
       transition: border-color 0.18s, box-shadow 0.18s, background 0.18s;
-      color: #1a1d26;
+      color: #0f172a;
     }
 
     .login-box input:focus, .login-box select:focus {
       outline: none;
-      border-color: #4a5d8c;
+      border-color: #0ea5e9;
       background: #fff;
-      box-shadow: 0 0 0 4px rgba(47, 62, 107, 0.12);
+      box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15);
     }
 
     .login-box > .btn,
@@ -380,17 +553,18 @@
     #dono-gate > .btn,
     #dono-painel > .btn {
       width: 100%;
-      margin-top: 0.45rem;
-      padding: 0.88rem;
+      margin-top: 0.4rem;
+      padding: 0.9rem;
       font-size: 0.95rem;
       border-radius: 12px;
       font-weight: 700;
     }
 
     #form-login > .btn.btn-primary {
-      background: linear-gradient(135deg, #2f3e6b, #1a2544);
-      box-shadow: 0 8px 24px rgba(26, 37, 68, 0.3);
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      box-shadow: 0 8px 24px rgba(14, 165, 233, 0.35);
       border: none;
+      color: #fff;
     }
     #form-login > .btn.btn-primary:hover {
       filter: brightness(1.08);
@@ -398,18 +572,20 @@
 
     .btn-demo {
       width: 100%;
-      margin-top: 0.65rem !important;
-      padding: 0.82rem !important;
-      border-radius: 12px !important;
-      font-weight: 650 !important;
+      margin-top: 0.7rem !important;
+      padding: 0.78rem !important;
+      border-radius: 11px !important;
+      font-weight: 600 !important;
       background: transparent !important;
-      color: #2f3e6b !important;
-      border: 1.5px solid #d4d8e8 !important;
+      color: #475569 !important;
+      border: 1.5px solid #e2e8f0 !important;
       box-shadow: none !important;
+      font-size: 0.88rem !important;
     }
     .btn-demo:hover {
-      background: #f4f5f9 !important;
-      border-color: #4a5d8c !important;
+      background: #f8fafc !important;
+      border-color: #0ea5e9 !important;
+      color: #0ea5e9 !important;
     }
 
     .login-box .btn-sm {
@@ -419,9 +595,23 @@
       font-size: 0.76rem;
     }
 
-    /* Painel do dono expandido (legível) */
+    .login-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin: 0.85rem 0 0.35rem;
+      color: #94a3b8;
+      font-size: 0.78rem;
+    }
+    .login-divider::before,
+    .login-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e2e8f0;
+    }
 
-    /* Painel do dono — páginas (mesmo visual do app) */
+    /* Painel do dono expandido */
     .dono-page.hidden { display: none !important; }
     #app-dono:not(.hidden) { display: contents; }
 
@@ -510,7 +700,6 @@
       text-align: center;
     }
 
-    /* Cards de lojas — um card por loja, botões separados */
     .dono-lojas-grid {
       display: flex;
       flex-direction: column;
@@ -527,9 +716,9 @@
       box-shadow: 0 2px 10px rgba(26, 37, 68, 0.05);
     }
     .dono-loja-card.selecionada {
-      border-color: var(--primary-light);
-      box-shadow: 0 0 0 3px rgba(74, 93, 140, 0.18);
-      background: #f7f9ff;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+      background: #f0f9ff;
     }
     .dono-loja-card-titulo {
       display: flex;
@@ -631,7 +820,7 @@
 
     @media (min-width: 900px) {
       .login-brand { display: flex; }
-      .login-panel { flex: 0.95; max-width: 560px; }
+      .login-panel { flex: 0.92; max-width: 520px; }
     }
 
     @media (max-height: 700px) {
@@ -1765,8 +1954,21 @@
       <!-- Painel de marca (desktop) -->
       <aside class="login-brand" aria-hidden="true">
         <div class="login-brand-top">
-          <div class="login-brand-badge"><span></span> <span id="login-txt-badge">Sistema multi-empresa</span></div>
-          <h2 id="login-txt-titulo">Controle total do seu<br><em>negócio</em>, em um só lugar</h2>
+          <div class="login-brand-header">
+            <div class="login-brand-logo">
+              <div class="login-brand-logo-mark"></div>
+              <div class="login-brand-logo-text">
+                <strong id="login-txt-brand-nome">Zafyr</strong>
+                <span id="login-txt-brand-sub">Painel Organizacional</span>
+              </div>
+            </div>
+            <div class="login-brand-tagline" id="login-txt-badge">Sua empresa<br>sempre no <em>controle</em>!</div>
+          </div>
+          <h2 id="login-txt-titulo">Controle total do seu <em>negócio</em>,<br>em um só lugar na Zafyr por</h2>
+          <div class="login-price-highlight">
+            <span class="price" id="login-txt-preco">R$49,90</span>
+            <span class="period" id="login-txt-periodo">mensal</span>
+          </div>
           <p class="lead" id="login-txt-lead">Estoque, clientes, vendas, fiado e entregas — sincronizado e pronto para o dia a dia da sua equipe.</p>
           <ul class="login-brand-features" id="login-txt-features">
             <li><i>📦</i> <span>Estoque e produtos em tempo real</span></li>
@@ -1774,24 +1976,63 @@
             <li><i>💰</i> <span>Fiado, parcelas e cobranças</span></li>
             <li><i>🚚</i> <span>Entregas e equipe com permissões</span></li>
           </ul>
+          <div class="login-brand-trust">
+            <span>🛡️ Seguro e confiável</span>
+            <span>⚡ Acesso rápido e intuitivo</span>
+            <span>🎧 Suporte especializado</span>
+          </div>
         </div>
-        <div class="login-brand-footer" id="login-txt-footer">Site de Gestão · acesso seguro por empresa</div>
+        <div class="login-brand-chart" aria-hidden="true">
+          <svg viewBox="0 0 280 140" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.6"/>
+              </linearGradient>
+              <linearGradient id="lineGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#22d3ee"/>
+                <stop offset="100%" stop-color="#0ea5e9"/>
+              </linearGradient>
+            </defs>
+            <rect x="20" y="70" width="28" height="50" rx="6" fill="url(#barGrad)" opacity="0.7"/>
+            <rect x="60" y="50" width="28" height="70" rx="6" fill="url(#barGrad)" opacity="0.8"/>
+            <rect x="100" y="35" width="28" height="85" rx="6" fill="url(#barGrad)" opacity="0.85"/>
+            <rect x="140" y="25" width="28" height="95" rx="6" fill="url(#barGrad)" opacity="0.9"/>
+            <rect x="180" y="15" width="28" height="105" rx="6" fill="url(#barGrad)"/>
+            <rect x="220" y="5" width="28" height="115" rx="6" fill="url(#barGrad)"/>
+            <path d="M34 85 L74 65 L114 50 L154 40 L194 28 L234 12" stroke="url(#lineGrad)" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <circle cx="234" cy="12" r="5" fill="#22d3ee" stroke="#fff" stroke-width="2"/>
+            <path d="M234 12 L250 0 L260 8 L248 22 Z" fill="#38bdf8" opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="login-brand-footer">
+          <div class="login-brand-cta">
+            <span class="rocket">🚀</span>
+            <span id="login-txt-footer">Mais organização, mais produtividade, mais <em>resultados</em>!</span>
+          </div>
+        </div>
       </aside>
 
       <!-- Painel do formulário -->
       <div class="login-panel">
     <div class="login-box">
       <div class="logo">
-        <div class="logo-icon" id="login-txt-logo-icon">✦</div>
-        <h1 id="login-txt-box-titulo">Bem-vindo de volta</h1>
+        <div class="logo-row">
+          <div class="logo-icon" id="login-txt-logo-icon"></div>
+          <div class="logo-name">
+            <strong>Zafyr</strong>
+            <span>Painel Organizacional</span>
+          </div>
+        </div>
+        <h1 id="login-txt-box-titulo">Bem-vindo de volta!</h1>
         <p id="login-txt-box-subtitulo">Acesse sua empresa ou explore a demonstração</p>
       </div>
 
       <!-- Abas Login / Criar / Assinar (PIX) -->
       <div class="login-tabs">
-        <button type="button" class="btn btn-primary" id="tab-login" onclick="mostrarAbaLogin()">Entrar</button>
-        <button type="button" class="btn btn-secondary" id="tab-criar" onclick="mostrarAbaCriar()">Criar</button>
-        <button type="button" class="btn btn-secondary hidden" id="tab-assinar" onclick="mostrarAbaAssinar()" style="display:none;">Assinar</button>
+        <button type="button" class="btn btn-primary" id="tab-login" onclick="mostrarAbaLogin()">👤 Entrar</button>
+        <button type="button" class="btn btn-secondary" id="tab-criar" onclick="mostrarAbaCriar()">＋ Criar</button>
+        <button type="button" class="btn btn-secondary" id="tab-assinar" onclick="mostrarAbaAssinar()">📋 Assinar</button>
       </div>
 
       <div class="login-erro" id="login-erro"></div>
@@ -1799,22 +2040,21 @@
       <!-- FORMULÁRIO DE LOGIN -->
       <div id="form-login">
         <div class="form-group">
-          <label>Código da empresa *</label>
+          <label><span class="lbl-icon">🏢</span> Código da empresa *</label>
           <input type="text" id="login-empresa" placeholder="Ex: ovos-centro" autocomplete="organization" />
-          <small style="font-size:0.72rem;color:var(--text-muted);">Código único da sua empresa (sem espaços)</small>
         </div>
         <div class="form-group">
-          <label>Usuário</label>
+          <label><span class="lbl-icon">👤</span> Usuário</label>
           <input type="text" id="login-usuario" placeholder="Digite seu usuário" autocomplete="username" />
         </div>
         <div class="form-group">
-          <label>Senha</label>
+          <label><span class="lbl-icon">🔒</span> Senha</label>
           <input type="password" id="login-senha" placeholder="Digite sua senha" autocomplete="current-password" />
         </div>
-        <button class="btn btn-primary" onclick="fazerLogin()">Entrar no sistema</button>
+        <button class="btn btn-primary" onclick="fazerLogin()">➜ Entrar no sistema</button>
+        <div class="login-divider">ou</div>
         <button type="button" class="btn btn-demo" onclick="iniciarDemonstracao()">
-          👀 Ver demonstração — sem criar conta
-
+          👁 Ver demonstração — sem criar conta
         </button>
       </div>
 
@@ -1929,13 +2169,6 @@
         </div>
       </div>
 
-      <!-- Suporte sempre visível na tela de login -->
-      <div id="login-suporte-rodape" style="margin-top:1.1rem;padding-top:0.95rem;border-top:1px solid #eef0f5;text-align:center;">
-        <button type="button" class="btn btn-secondary btn-sm" onclick="falarComSuporteLogin()" style="width:100%;padding:0.7rem;border-radius:12px;font-weight:650;font-size:0.88rem;background:#ecfdf5;color:#065f46;border:1.5px solid #a7f3d0;">
-          💬 Falar com o suporte
-        </button>
-        <p style="font-size:0.72rem;color:#9ca3af;margin-top:0.45rem;line-height:1.4;">Dúvidas, acesso ou pagamento — fale conosco no WhatsApp</p>
-      </div>
 
       <!-- Rodapé de licença/sync oculto para a tela inicial não precisar rolar -->
       <div class="login-hint" style="display:none !important;" aria-hidden="true">
@@ -2413,7 +2646,6 @@
       <button class="nav-btn entrega-menu" data-page="entregas">🚚 Entregas <span class="badge hidden" id="badge-entregas">0</span></button>
       <button class="nav-btn admin-menu admin-only" data-page="mensal">📈 Resumo Mensal</button>
       <button class="nav-btn admin-menu admin-only" data-page="logs">📜 Logs</button>
-      <button class="nav-btn admin-menu admin-only" data-page="usuarios">👤 Usuários</button>
       <button class="nav-btn admin-menu admin-only" data-page="personalizacao">⚙️ Configuração</button>
       <button class="nav-btn admin-menu" data-page="mensagens-dono">💬 Falar com o suporte <span class="badge hidden" id="badge-msg-loja">0</span></button>
     </nav>
@@ -2690,7 +2922,7 @@
             <h3>👔 Recursos Humanos</h3>
           </div>
           <p style="font-size:0.88rem;color:var(--text-muted);margin-bottom:1rem;line-height:1.5;">
-            Tudo que o RH precisa: funcionários, ponto, férias e pagamentos da equipe.
+            Tudo que o RH precisa: funcionários (com login de acesso, se quiser), ponto, férias e pagamentos da equipe.
           </p>
           <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;">
             <button type="button" class="btn btn-primary btn-sm" id="rh-tab-resumo" onclick="mostrarAbaRh('resumo')">📊 Resumo</button>
@@ -2763,9 +2995,12 @@
         <div id="rh-aba-funcionarios" class="rh-aba hidden">
           <div class="panel">
             <div class="panel-header">
-              <h3>Funcionários</h3>
+              <h3>Funcionários (cadastro RH)</h3>
               <button type="button" class="btn btn-primary" onclick="abrirModalFuncionario()">+ Novo funcionário</button>
             </div>
+            <p style="font-size:0.84rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.45;">
+              Cadastro da equipe para ponto, férias, faltas e pagamentos. No formulário de <strong>+ Novo funcionário</strong> você já pode liberar o login de acesso ao sistema.
+            </p>
             <div class="form-grid" style="margin-bottom:0.85rem;">
               <div class="form-group" style="grid-column:1/-1;">
                 <label>🔎 Buscar</label>
@@ -2799,6 +3034,7 @@
               </table>
             </div>
           </div>
+
         </div>
 
         <!-- LOG DE PONTOS (vindo do Bate-ponto) -->
@@ -3521,13 +3757,13 @@
 
           <div style="margin-top:1.1rem;display:flex;flex-wrap:wrap;gap:0.5rem;">
             <button class="btn btn-success" onclick="enviarVendaAoCaixa()">🧾 Enviar ao Caixa</button>
-            <button class="btn btn-primary admin-only-btn" id="btn-finalizar-direto" onclick="finalizarVenda(true)" style="display:none;">⚡ Finalizar direto (admin)</button>
+            <button class="btn btn-primary" id="btn-finalizar-direto" onclick="finalizarVenda(true)" style="display:none;">⚡ Finalizar venda direto</button>
             <button class="btn btn-secondary" onclick="imprimirViaAtual()" id="btn-imprimir-via" disabled>🖨️ Reimprimir</button>
             <button class="btn btn-secondary" onclick="limparCarrinho()">Limpar</button>
           </div>
           <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.55rem;line-height:1.4;">
-            O vendedor envia a venda ao <strong>Caixa</strong> com comprovante e código de barras.
-            A venda só entra no sistema quando o caixa <strong>aprova o pagamento</strong>.
+            Por padrão, a venda vai ao <strong>Caixa</strong> com comprovante e código de barras e só entra no sistema quando o caixa <strong>aprova o pagamento</strong>.
+            Quem tiver a permissão <strong>Pode finalizar venda direto</strong> (em Configuração → Categorias → Nova Venda) pode concluir sem passar pelo caixa.
           </p>
         </div>
       </section>
@@ -3731,43 +3967,8 @@
       </section>
 
       <!-- USUÁRIOS, CATEGORIAS E MÓDULOS (admin) -->
-      <section id="page-usuarios" class="page hidden">
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Gerenciar Usuários</h3>
-            <button class="btn btn-primary" id="btn-novo-usuario" onclick="abrirModalUsuario()">+ Novo Usuário</button>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Nome</th><th>Usuário</th><th>Categoria</th><th>Ações</th></tr>
-              </thead>
-              <tbody id="lista-usuarios"></tbody>
-            </table>
-          </div>
-        </div>
+      <!-- PERSONALIZAÇÃO (somente administrador) — Categorias fica dentro de Configuração -->
 
-        <div class="panel">
-          <div class="panel-header">
-            <h3>Categorias (o que cada tipo de usuário pode fazer)</h3>
-            <button class="btn btn-primary" id="btn-nova-categoria" onclick="abrirModalCargo()">+ Nova categoria</button>
-          </div>
-          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.85rem;">
-            Crie categorias novas (ex.: Caixa, Gerente, Conferente) e marque as telas que cada uma pode usar.
-            Exemplo: uma categoria sem a opção <strong>Notificações</strong> não verá esse menu.
-          </p>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr><th>Categoria</th><th>Telas liberadas</th><th>Ações</th></tr>
-              </thead>
-              <tbody id="lista-cargos"></tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- PERSONALIZAÇÃO (somente administrador) -->
 
       <!-- Falar com o suporte / AJUDA -->
       <section id="page-mensagens-dono" class="page hidden">
@@ -3854,6 +4055,12 @@
               <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
                 <strong style="font-size:0.98rem;color:var(--primary-dark);">✏️ Item avulso na venda</strong>
                 <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Digitar nome e valor sem cadastrar produto</span>
+              </span>
+            </button>
+            <button type="button" class="btn btn-secondary pers-menu-btn" onclick="abrirSecaoPersonalizacao('categorias')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
+              <span style="display:flex;flex-direction:column;gap:0.25rem;align-items:flex-start;">
+                <strong style="font-size:0.98rem;color:var(--primary-dark);">🏷️ Categorias (o que cada tipo de usuário pode fazer)</strong>
+                <span style="font-size:0.78rem;color:var(--text-muted);font-weight:500;">Telas e ações por cargo (Vendedor, Caixa…)</span>
               </span>
             </button>
             <button type="button" class="btn btn-secondary pers-menu-btn" onclick="abrirSecaoPersonalizacao('backup')" style="justify-content:flex-start;text-align:left;padding:1rem 1.1rem;min-height:72px;border-radius:14px;border:1.5px solid var(--border);background:#fff;box-shadow:0 2px 10px rgba(26,37,68,0.05);">
@@ -4070,6 +4277,29 @@
             <p id="backup-info" style="font-size:0.8rem;color:var(--text-muted);line-height:1.45;"></p>
           </div>
         </div>
+
+        <!-- CATEGORIAS -->
+        <div class="panel pers-secao hidden" id="pers-secao-categorias" data-pers-secao="categorias">
+          <div class="panel-header">
+            <h3>🏷️ Categorias (o que cada tipo de usuário pode fazer)</h3>
+            <div class="btn-group">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="voltarMenuPersonalizacao()">← Voltar</button>
+              <button type="button" class="btn btn-primary" id="btn-nova-categoria" onclick="abrirModalCargo()">+ Nova categoria</button>
+            </div>
+          </div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.85rem;line-height:1.45;">
+            Crie categorias (ex.: Caixa, Gerente, Conferente) e marque as telas e ações que cada uma pode usar.
+            Os <strong>logins de acesso</strong> são criados em <strong>RH → Funcionários → + Novo funcionário</strong>.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Categoria</th><th>Telas liberadas</th><th>Ações</th></tr>
+              </thead>
+              <tbody id="lista-cargos"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
 
@@ -4278,7 +4508,7 @@
           <div class="form-group" style="grid-column:1/-1;">
             <label>Categoria *</label>
             <select id="usuario-papel"></select>
-            <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;">As telas liberadas vêm da categoria (Usuários → Categorias).</small>
+            <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;">As telas liberadas vêm da categoria (Configuração → Categorias). O cadastro de login fica em RH → Funcionários.</small>
           </div>
         </div>
         <p style="font-size:0.78rem;color:var(--text-muted);margin-top:0.6rem;" id="usuario-senha-hint">
@@ -4310,6 +4540,7 @@
         <p style="font-size:0.78rem;color:var(--text-muted);margin:0.55rem 0 0;line-height:1.45;">
           Em cada tela marcada, escolha se o cargo pode <strong>editar</strong> e/ou <strong>excluir</strong> naquela área.
           No <strong>Caixa</strong>: Editar = aprovar venda · Excluir = cancelar venda pendente.
+          Em <strong>Nova Venda</strong>: forma de pagamento e <strong>finalizar venda direto</strong> (sem passar pelo Caixa).
           Em <strong>Entregas</strong>: Editar = marcar como entregue.
           No <strong>RH</strong>: além de editar/excluir, marque quais abas o cargo vê (Resumo, Funcionários, Ponto, Férias, Pagamentos).
         </p>
@@ -4325,6 +4556,9 @@
   </div>
 
   <!-- MODAL FUNCIONÁRIO (RH) -->
+  <!-- lista oculta só para compatibilidade de scripts -->
+  <tbody id="lista-usuarios" class="hidden" style="display:none;"></tbody>
+
   <div class="modal-overlay" id="modal-funcionario">
     <div class="modal" style="max-width:min(560px,100%);">
       <div class="modal-header">
@@ -4432,6 +4666,38 @@
           <div class="form-group" style="grid-column:1/-1;">
             <label>Observações</label>
             <textarea id="func-obs" rows="2" placeholder="Anotações do RH..."></textarea>
+          </div>
+
+          <!-- Acesso ao sistema (mesmo formulário do funcionário) -->
+          <div id="func-bloco-acesso" style="grid-column:1/-1;margin-top:0.35rem;padding:0.95rem 1rem;background:#f0f4ff;border:1.5px solid #d4dcf0;border-radius:14px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.65rem;">
+              <strong style="color:var(--primary-dark);font-size:0.95rem;">🔐 Acesso ao sistema (login)</strong>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:0.5rem;font-size:0.86rem;line-height:1.4;cursor:pointer;margin-bottom:0.75rem;">
+              <input type="checkbox" id="func-acesso-ativo" onchange="toggleCamposAcessoFuncionario()" style="margin-top:0.2rem;" />
+              <span>Este funcionário <strong>terá login</strong> para entrar no sistema (vendas, caixa, etc.)</span>
+            </label>
+            <div id="func-acesso-campos" class="form-grid" style="display:none;">
+              <div class="form-group">
+                <label>Usuário (login) *</label>
+                <input type="text" id="func-acesso-login" placeholder="Ex: joao.silva" autocomplete="off" />
+              </div>
+              <div class="form-group">
+                <label id="func-acesso-senha-label">Senha *</label>
+                <input type="password" id="func-acesso-senha" placeholder="Mínimo 4 caracteres" autocomplete="new-password" />
+              </div>
+              <div class="form-group" style="grid-column:1/-1;">
+                <label>Categoria de acesso *</label>
+                <select id="func-acesso-papel"></select>
+                <small style="font-size:0.75rem;color:var(--text-muted);margin-top:0.25rem;display:block;">Define as telas e ações permitidas (Configuração → Categorias).</small>
+              </div>
+              <p id="func-acesso-hint" style="grid-column:1/-1;font-size:0.78rem;color:var(--text-muted);margin:0;line-height:1.4;">
+                Ao salvar, o login é criado junto com o cadastro do funcionário.
+              </p>
+            </div>
+            <p id="func-acesso-sem-perm" class="hidden" style="font-size:0.8rem;color:var(--warning);margin:0;line-height:1.4;">
+              Seu cargo não pode criar logins. Peça a um administrador ou libere a permissão de Categorias/Usuários.
+            </p>
           </div>
         </div>
       </div>
@@ -4815,7 +5081,7 @@
       { id: 'entregas', label: '🚚 Entregas' },
       { id: 'mensal', label: '📈 Resumo mensal' },
       { id: 'logs', label: '📜 Logs' },
-      { id: 'usuarios', label: '👤 Usuários e cargos' },
+      { id: 'usuarios', label: '🏷️ Categorias (Configuração)' },
       { id: 'personalizacao', label: '⚙️ Configuração' },
       { id: 'mensagens-dono', label: '💬 Falar com o suporte / Mensagens' }
     ];
@@ -5306,6 +5572,9 @@
             info.textContent = 'Empresa atual: ' + (empresaAtual.nome || empresaAtual.codigo || '—') +
               (empresaAtual.codigo ? ' (' + empresaAtual.codigo + ')' : '');
           }
+        }
+        if (id === 'categorias') {
+          try { renderCargos(); } catch (e) {}
         }
       } catch (e) { console.warn(e); }
       try {
@@ -5921,7 +6190,7 @@
       rh: { editar: true, excluir: true, abasRh: true },
       fiado: { editar: true, excluir: true },
       vendas: { editar: false, excluir: true },
-      venda: { pagamento: true },
+      venda: { pagamento: true, finalizarDireto: true },
       usuarios: { editar: true, excluir: true },
       caixa: { editar: true, excluir: true, pagamento: true },
       'caixas-fechados': { editar: true, excluir: true },
@@ -5940,6 +6209,9 @@
         if (def.pagamento) {
           row.pagamento = opts.pagamento != null ? !!opts.pagamento : false;
         }
+        if (def.finalizarDireto) {
+          row.finalizarDireto = opts.finalizarDireto != null ? !!opts.finalizarDireto : false;
+        }
         if (def.abasRh) {
           row.abas = {};
           RH_ABAS.forEach(a => { row.abas[a.id] = true; });
@@ -5955,7 +6227,7 @@
         {
           id: 'admin', nome: 'Administrador', sistema: true,
           permissoes: todas.slice(),
-          acoes: acoesPadraoParaPermissoes(todas, { editar: true, excluir: true })
+          acoes: acoesPadraoParaPermissoes(todas, { editar: true, excluir: true, pagamento: true, finalizarDireto: true })
         },
         {
           id: 'vendedor', nome: 'Vendedor', sistema: true,
@@ -6139,12 +6411,18 @@
           row.excluir = prev ? (prev.excluir === true) : legadoExc;
         }
         if (def.pagamento) {
-          // Padrão: Caixa liberado; Vendedor e demais bloqueados (admin libera na categoria)
+          // Padrão: Caixa liberado; Vendedor e demais bloqueados (admin libera em Configuração → Categorias)
           let defPag = false;
           if (cargoId === 'caixa' || cargoId === 'admin') defPag = true;
           if (prev && typeof prev.pagamento === 'boolean') defPag = prev.pagamento;
           else if (prev && prev.pagamento === true) defPag = true;
           row.pagamento = !!defPag;
+        }
+        if (def.finalizarDireto) {
+          // Padrão: só admin; demais categorias o administrador libera em Categorias
+          let defFin = (cargoId === 'admin');
+          if (prev && typeof prev.finalizarDireto === 'boolean') defFin = prev.finalizarDireto;
+          row.finalizarDireto = !!defFin;
         }
         // Abas do RH: se nunca configurou, libera todas
         if (def.abasRh) {
@@ -6224,6 +6502,16 @@
       if (acoes.venda && acoes.venda.pagamento) return true;
       if (acoes.caixa && acoes.caixa.pagamento) return true;
       return false;
+    }
+
+    /** Pode finalizar a venda direto (sem enviar ao Caixa) — configurável em Configuração → Categorias → Nova Venda */
+    function podeFinalizarVendaDireto() {
+      if (!usuarioAtual) return false;
+      if (usuarioAtual.papel === 'admin') return true;
+      const cargo = getCargo(usuarioAtual.papel);
+      if (!cargo) return false;
+      const acoes = normalizarAcoesCargo(cargo);
+      return !!(acoes.venda && acoes.venda.finalizarDireto);
     }
 
     function rotuloFormaPagamento(forma, cartaoParcelas) {
@@ -6449,16 +6737,16 @@
     /** Dados da plataforma (chaves + status das empresas) — nuvem + local */
     function loginTextosPadrao() {
       return {
-        badge: 'Sistema multi-empresa',
-        titulo: 'Controle total do seu *negócio*,\nem um só lugar',
+        badge: 'Sua empresa sempre no controle!',
+        titulo: 'Controle total do seu *negócio*,\nem um só lugar na Zafyr por',
         lead: 'Estoque, clientes, vendas, fiado e entregas — sincronizado e pronto para o dia a dia da sua equipe.',
         feat1: '📦 Estoque e produtos em tempo real',
         feat2: '🛒 Vendas com caixa e código de barras',
         feat3: '💰 Fiado, parcelas e cobranças',
         feat4: '🚚 Entregas e equipe com permissões',
-        footer: 'Site de Gestão · acesso seguro por empresa',
-        logoIcon: '✦',
-        boxTitulo: 'Bem-vindo de volta',
+        footer: 'Mais organização, mais produtividade, mais resultados!',
+        logoIcon: 'Z',
+        boxTitulo: 'Bem-vindo de volta!',
         boxSubtitulo: 'Acesse sua empresa ou explore a demonstração'
       };
     }
@@ -6517,13 +6805,30 @@
         const el = document.getElementById(id);
         if (el) el.textContent = val;
       };
-      setTxt('login-txt-badge', t.badge);
+      // Tagline / badge no painel esquerdo
+      const badgeEl = document.getElementById('login-txt-badge');
+      if (badgeEl) {
+        const b = String(t.badge || '').trim();
+        // Mantém destaque em "controle" se o texto padrão contiver a palavra
+        if (/controle/i.test(b)) {
+          badgeEl.innerHTML = b.replace(/controle/gi, '<em>controle</em>');
+        } else {
+          badgeEl.textContent = b;
+        }
+      }
       const tit = document.getElementById('login-txt-titulo');
       if (tit) tit.innerHTML = formatarTituloLoginHtml(t.titulo);
       setTxt('login-txt-lead', t.lead);
-      setTxt('login-txt-footer', t.footer);
-      const logoIcon = document.getElementById('login-txt-logo-icon');
-      if (logoIcon) logoIcon.textContent = t.logoIcon || '✦';
+      const foot = document.getElementById('login-txt-footer');
+      if (foot) {
+        const f = String(t.footer || '').trim();
+        if (/resultados/i.test(f)) {
+          foot.innerHTML = f.replace(/resultados/gi, '<em>resultados</em>');
+        } else {
+          foot.textContent = f;
+        }
+      }
+      // Ícone do formulário: visual Zafyr fixo (CSS ::before) — não sobrescrever com emoji
       setTxt('login-txt-box-titulo', t.boxTitulo);
       setTxt('login-txt-box-subtitulo', t.boxSubtitulo);
       const ul = document.getElementById('login-txt-features');
@@ -7863,7 +8168,7 @@
       },
       {
         q: 'Como liberar o que cada usuário pode fazer?',
-        a: 'Em **Usuários → Categorias**, edite a categoria (ex.: Vendedor, Caixa) e marque as telas e ações (editar, excluir, pagamento).'
+        a: 'Em **Configuração → Categorias**, edite a categoria (ex.: Vendedor, Caixa) e marque as telas e ações (editar, excluir, pagamento, finalizar venda direto). Os logins ficam em **RH → Funcionários**.'
       },
       {
         q: 'Como fechar o caixa do dia?',
@@ -7875,7 +8180,7 @@
       },
       {
         q: 'Esqueci a senha de um usuário da loja',
-        a: 'O administrador da loja em **Usuários** pode editar o usuário e definir uma nova senha. O dono do sistema não altera senha interna da loja por aqui.'
+        a: 'Em **RH → Funcionários**, ao cadastrar ou editar um funcionário, marque **terá login** e informe usuário, senha e categoria. O dono do sistema não altera senha interna da loja por aqui.'
       },
       {
         q: 'Os dados somem ao trocar de computador',
@@ -9960,9 +10265,20 @@
       await carregarEstadoEmpresa(codigo);
 
       const usuarios = Array.isArray(estado.usuarios) ? estado.usuarios : [];
-      const user = usuarios.find(u =>
-        String(u.login || '').toLowerCase() === login && u.senha === hashSenha(senha)
+      const senhaHash = hashSenha(senha);
+      let user = usuarios.find(u =>
+        String(u.login || '').toLowerCase() === login && String(u.senha || '') === senhaHash
       );
+      // Compatibilidade: contas criadas pelo RH antes da correção gravavam senha sem hash
+      if (!user) {
+        user = usuarios.find(u =>
+          String(u.login || '').toLowerCase() === login && String(u.senha || '') === String(senha)
+        );
+        if (user) {
+          user.senha = senhaHash;
+          try { salvar(true); } catch (e) {}
+        }
+      }
       if (!user) {
         if (usuarios.length === 0) {
           erroEl.textContent = 'Nenhum usuário nesta empresa. Crie a empresa de novo ou use outro computador onde ela ainda exista.';
@@ -10417,7 +10733,7 @@
         dashboard: 'Dashboard', produtos: 'Produtos', estoque: 'Movimentação de Estoque',
         clientes: 'Clientes', fiado: 'Fiado / Contas a Receber', vendas: 'Histórico de Vendas',
         notificacoes: 'Notificações', venda: 'Nova Venda', caixa: 'Caixa', 'caixas-fechados': 'Caixas fechados', 'mensagens-dono': 'Falar com o suporte', entregas: 'Entregas',
-        mensal: 'Resumo Mensal', logs: 'Logs de Atividades', usuarios: 'Usuários e cargos', personalizacao: 'Configuração'
+        mensal: 'Resumo Mensal', logs: 'Logs de Atividades', usuarios: 'Configuração', personalizacao: 'Configuração'
       };
       document.getElementById('page-title').textContent = titles[paginaIni] || paginaIni;
 
@@ -10435,7 +10751,7 @@
       else if (paginaIni === 'entregas') renderEntregas();
       else if (paginaIni === 'mensal') renderResumoMensal();
       else if (paginaIni === 'logs') renderLogs();
-      else if (paginaIni === 'usuarios') { renderUsuarios(); renderCargos(); }
+      else if (paginaIni === 'usuarios') { /* movido para Configuração */ try { abrirSecaoPersonalizacao('categorias'); } catch (e) { renderCargos(); } }
       else if (paginaIni === 'personalizacao') { renderPersonalizacao(); }
       else if (paginaIni === 'venda') {
         preencherSelectClientes();
@@ -10444,7 +10760,7 @@
         renderCarrinho();
         resetClienteVenda();
         const btnDir = document.getElementById('btn-finalizar-direto');
-        if (btnDir) btnDir.style.display = isAdmin() ? '' : 'none';
+        if (btnDir) btnDir.style.display = (typeof podeFinalizarVendaDireto === 'function' && podeFinalizarVendaDireto()) ? '' : 'none';
       } else if (paginaIni === 'caixa') { renderCaixa(); }
       else if (paginaIni === 'caixas-fechados') { renderCaixasFechados(); }
       else if (paginaIni === 'mensagens-dono') { abrirPaginaMensagensLoja(); }
@@ -10480,7 +10796,7 @@
         notificacoes: 'Notificações', venda: 'Nova Venda', caixa: 'Caixa',
         'caixas-fechados': 'Caixas fechados', 'mensagens-dono': 'Falar com o suporte',
         entregas: 'Entregas', mensal: 'Resumo Mensal', logs: 'Logs de Atividades',
-        usuarios: 'Usuários e cargos', personalizacao: 'Configuração'
+        usuarios: 'Configuração', personalizacao: 'Configuração'
       };
       const t = document.getElementById('page-title');
       if (t) t.textContent = titles[page] || page;
@@ -10534,7 +10850,7 @@
           entregas: 'Entregas',
           mensal: 'Resumo Mensal',
           logs: 'Logs de Atividades',
-          usuarios: 'Usuários e cargos', personalizacao: 'Configuração'
+          usuarios: 'Configuração', personalizacao: 'Configuração'
         };
         document.getElementById('page-title').textContent = titles[page] || page;
 
@@ -10564,14 +10880,14 @@
           renderCarrinho();
           resetClienteVenda();
           const btnDir = document.getElementById('btn-finalizar-direto');
-          if (btnDir) btnDir.style.display = isAdmin() ? '' : 'none';
+          if (btnDir) btnDir.style.display = (typeof podeFinalizarVendaDireto === 'function' && podeFinalizarVendaDireto()) ? '' : 'none';
           if (typeof aplicarVisibilidadePagamentoVenda === 'function') aplicarVisibilidadePagamentoVenda();
           try { atualizarUiBarcode(); } catch (e) {}
         }
         if (page === 'caixa') { renderCaixa(); document.getElementById('caixa-codigo') && document.getElementById('caixa-codigo').focus(); }
         if (page === 'caixas-fechados') { renderCaixasFechados(); }
         if (page === 'mensagens-dono') { abrirPaginaMensagensLoja(); }
-        if (page === 'usuarios') { renderUsuarios(); renderCargos(); }
+        if (page === 'usuarios') { try { navegarPara('personalizacao'); setTimeout(function(){ abrirSecaoPersonalizacao('categorias'); }, 0); } catch (e) { renderCargos(); } }
         if (page === 'personalizacao') { renderPersonalizacao(); }
       });
     });
@@ -10683,23 +10999,15 @@
       toast('Usuário excluído');
     }
 
+    function atualizarVisibilidadePainelUsuariosRh() {
+      // Painel separado removido: login fica no formulário do funcionário
+    }
+
     function renderUsuarios() {
-      if (!temPermissao('usuarios') && !isAdmin()) return;
-      const btnNovo = document.getElementById('btn-novo-usuario');
-      if (btnNovo) btnNovo.style.display = podeEditarModulo('usuarios') ? '' : 'none';
+      // Logins são gerenciados em RH → Funcionários (formulário do funcionário)
       const tbody = document.getElementById('lista-usuarios');
       if (!tbody) return;
-      tbody.innerHTML = estado.usuarios.map(u => `
-        <tr>
-          <td><strong>${u.nome}</strong>${u.id === usuarioAtual.id ? ' <small>(você)</small>' : ''}</td>
-          <td>${u.login}</td>
-          <td><span class="status ${u.papel === 'admin' ? 'admin' : (u.papel === 'entregador' ? 'aberto' : 'vendedor')}">${papelLabel(u.papel)}</span></td>
-          <td class="actions-cell">
-            ${podeEditarModulo('usuarios') ? `<button class="btn btn-sm btn-secondary" onclick="abrirModalUsuario('${u.id}')">✏️</button>` : ''}
-            ${podeExcluirModulo('usuarios') && u.id !== usuarioAtual.id ? `<button class="btn btn-sm btn-danger" onclick="excluirUsuario('${u.id}')">🗑️</button>` : ''}
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = '';
     }
 
     function montarCheckboxesPermissoes(selecionadas, somenteLeitura, acoesMap) {
@@ -10739,6 +11047,13 @@
             partes.push(`<label style="display:flex;align-items:center;gap:0.28rem;cursor:${dis ? 'default' : 'pointer'};" title="Forma de pagamento e valor já pago na Nova Venda">
               <input type="checkbox" class="cargo-acao-pagamento" data-mod="${p.id}" ${pag ? 'checked' : ''} ${dis} />
               Forma de pagamento e valor pago
+            </label>`);
+          }
+          if (def.finalizarDireto) {
+            const fin = a.finalizarDireto === true;
+            partes.push(`<label style="display:flex;align-items:center;gap:0.28rem;cursor:${dis ? 'default' : 'pointer'};" title="Permite concluir a venda sem passar pelo Caixa (conta direto no sistema)">
+              <input type="checkbox" class="cargo-acao-finalizar-direto" data-mod="${p.id}" ${fin ? 'checked' : ''} ${dis} />
+              Pode finalizar venda direto
             </label>`);
           }
           // Sub-abas do RH
@@ -10800,10 +11115,12 @@
         const edEl = document.querySelector('.cargo-acao-editar[data-mod="' + pid + '"]');
         const exEl = document.querySelector('.cargo-acao-excluir[data-mod="' + pid + '"]');
         const pagEl = document.querySelector('.cargo-acao-pagamento[data-mod="' + pid + '"]');
+        const finEl = document.querySelector('.cargo-acao-finalizar-direto[data-mod="' + pid + '"]');
         const row = {};
         if ('editar' in def) row.editar = edEl ? !!edEl.checked : false;
         if ('excluir' in def) row.excluir = exEl ? !!exEl.checked : false;
         if (def.pagamento) row.pagamento = pagEl ? !!pagEl.checked : false;
+        if (def.finalizarDireto) row.finalizarDireto = finEl ? !!finEl.checked : false;
         if (def.abasRh) {
           row.abas = {};
           RH_ABAS.forEach(ab => {
@@ -10859,7 +11176,7 @@
           c.permissoes = PERMISSOES_APP.map(p => p.id);
           c.nome = 'Administrador';
           c.sistema = true;
-          c.acoes = acoesPadraoParaPermissoes(c.permissoes, { editar: true, excluir: true });
+          c.acoes = acoesPadraoParaPermissoes(c.permissoes, { editar: true, excluir: true, pagamento: true, finalizarDireto: true });
           delete c.podeEditar;
           delete c.podeExcluir;
         }
@@ -12084,8 +12401,8 @@
 
     /** Admin finaliza direto (sem passar pelo caixa) */
     function finalizarVenda(diretoAdmin) {
-      if (diretoAdmin && !isAdmin()) {
-        toast('Somente administrador finaliza direto', 'error');
+      if (diretoAdmin && !(typeof podeFinalizarVendaDireto === 'function' && podeFinalizarVendaDireto())) {
+        toast('Seu cargo não pode finalizar a venda direto. Envie ao Caixa.', 'error');
         return;
       }
       const dados = montarDadosVendaDoFormulario();
@@ -13950,7 +14267,11 @@ function cancelarVendaPendente(id) {
         return;
       }
       if (_rhAbaAtual === 'resumo') renderRhResumo();
-      if (_rhAbaAtual === 'funcionarios') renderRhFuncionarios();
+      if (_rhAbaAtual === 'funcionarios') {
+        renderRhFuncionarios();
+        try { renderUsuarios(); } catch (e) {}
+        try { atualizarVisibilidadePainelUsuariosRh(); } catch (e) {}
+      }
       if (_rhAbaAtual === 'ponto') { preencherSelectsRhFuncionarios(); renderRhLogPontos(); }
       if (_rhAbaAtual === 'faltas') { renderRhFaltasMes(); }
       if (_rhAbaAtual === 'ferias') { preencherSelectsRhFuncionarios(); try { voltarMenuRhFerias(); } catch (e) {} try { renderRhFerias(); } catch (e) {} try { renderRhAfastamentos(); } catch (e) {} try { renderRhAtestados(); } catch (e) {} try { renderRhFaltas(); } catch (e) {} }
@@ -15058,7 +15379,7 @@ function cancelarVendaPendente(id) {
       const podeEx = podeExcluirModulo('rh');
       tbody.innerHTML = lista.map(f => `
         <tr>
-          <td><strong>${escaparHtmlSimples(f.nome || '—')}</strong>${f.cpf ? '<br><small>' + escaparHtmlSimples(f.cpf) + '</small>' : ''}${f.codigoBarras ? '<br><small style="font-family:ui-monospace,monospace;color:var(--text-muted)">▦ ' + escaparHtmlSimples(f.codigoBarras) + '</small>' : '<br><small style="color:var(--warning)">Sem código de barras</small>'}</td>
+          <td><strong>${escaparHtmlSimples(f.nome || '—')}</strong>${f.cpf ? '<br><small>' + escaparHtmlSimples(f.cpf) + '</small>' : ''}${f.codigoBarras ? '<br><small style="font-family:ui-monospace,monospace;color:var(--text-muted)">▦ ' + escaparHtmlSimples(f.codigoBarras) + '</small>' : '<br><small style="color:var(--warning)">Sem código de barras</small>'}${f.usuarioId ? '<br><small style="color:var(--success)">🔐 Com login</small>' : ''}</td>
           <td>${escaparHtmlSimples(f.cargo || '—')}${f.departamento ? '<br><small style="color:var(--text-muted)">' + escaparHtmlSimples(f.departamento) + '</small>' : ''}</td>
           <td>${escaparHtmlSimples(f.telefone || '—')}</td>
           <td>${f.dataAdmissao ? formatarData(f.dataAdmissao) : '—'}</td>
@@ -15071,6 +15392,123 @@ function cancelarVendaPendente(id) {
           </td>
         </tr>
       `).join('');
+    }
+
+    function podeGerenciarLoginUsuarios() {
+      return isAdmin() || temPermissao('usuarios');
+    }
+
+    function toggleCamposAcessoFuncionario() {
+      const chk = document.getElementById('func-acesso-ativo');
+      const box = document.getElementById('func-acesso-campos');
+      if (!chk || !box) return;
+      box.style.display = chk.checked ? '' : 'none';
+      if (chk.checked) {
+        try { preencherSelectCargos('func-acesso-papel', document.getElementById('func-acesso-papel')?.value || 'vendedor'); } catch (e) {}
+      }
+    }
+
+    function preencherAcessoNoModalFuncionario(f) {
+      const bloco = document.getElementById('func-bloco-acesso');
+      const semPerm = document.getElementById('func-acesso-sem-perm');
+      const chk = document.getElementById('func-acesso-ativo');
+      const loginEl = document.getElementById('func-acesso-login');
+      const senhaEl = document.getElementById('func-acesso-senha');
+      const senhaLabel = document.getElementById('func-acesso-senha-label');
+      const hint = document.getElementById('func-acesso-hint');
+      const pode = podeGerenciarLoginUsuarios();
+      if (bloco) bloco.style.opacity = pode ? '1' : '0.75';
+      if (semPerm) semPerm.classList.toggle('hidden', pode);
+      if (chk) {
+        chk.disabled = !pode;
+      }
+      // limpa
+      if (loginEl) loginEl.value = '';
+      if (senhaEl) senhaEl.value = '';
+      let papel = 'vendedor';
+      let temAcesso = false;
+      let usuarioLig = null;
+      if (f && f.usuarioId) {
+        usuarioLig = (estado.usuarios || []).find(u => String(u.id) === String(f.usuarioId));
+      }
+      if (!usuarioLig && f && f.nome) {
+        // fallback: mesmo nome de login antigo não linkado
+      }
+      if (usuarioLig) {
+        temAcesso = true;
+        if (loginEl) loginEl.value = usuarioLig.login || '';
+        papel = usuarioLig.papel || 'vendedor';
+        if (hint) hint.textContent = 'Login já vinculado. Deixe a senha em branco para manter a atual.';
+        if (senhaLabel) senhaLabel.textContent = 'Senha (deixe em branco para manter)';
+      } else {
+        if (hint) hint.textContent = 'Ao salvar, o login é criado junto com o cadastro do funcionário.';
+        if (senhaLabel) senhaLabel.textContent = 'Senha *';
+      }
+      if (chk) chk.checked = !!temAcesso;
+      try { preencherSelectCargos('func-acesso-papel', papel); } catch (e) {}
+      toggleCamposAcessoFuncionario();
+      // se não pode gerenciar, esconde campos mas mostra status
+      if (!pode) {
+        const box = document.getElementById('func-acesso-campos');
+        if (box && !temAcesso) box.style.display = 'none';
+        if (chk && !temAcesso) chk.disabled = true;
+      }
+    }
+
+    function sincronizarUsuarioDoFuncionario(funcionario, opts) {
+      opts = opts || {};
+      if (!podeGerenciarLoginUsuarios()) {
+        return { ok: true, skipped: true };
+      }
+      if (!opts.ativo) {
+        // não remove usuário automaticamente ao desmarcar — só desvincula
+        if (funcionario) funcionario.usuarioId = '';
+        return { ok: true, desvinculado: true };
+      }
+      const login = String(opts.login || '').trim().toLowerCase();
+      const senha = String(opts.senha || '');
+      const papel = opts.papel || 'vendedor';
+      if (!login) return { ok: false, erro: 'Informe o usuário (login) de acesso' };
+      if (!getCargo(papel)) return { ok: false, erro: 'Selecione uma categoria de acesso válida' };
+      if (!Array.isArray(estado.usuarios)) estado.usuarios = [];
+      let u = null;
+      if (funcionario.usuarioId) {
+        u = estado.usuarios.find(x => String(x.id) === String(funcionario.usuarioId));
+      }
+      if (!u) {
+        u = estado.usuarios.find(x => String(x.login || '').toLowerCase() === login);
+      }
+      const existeOutro = estado.usuarios.find(x =>
+        String(x.login || '').toLowerCase() === login && (!u || x.id !== u.id)
+      );
+      if (existeOutro) return { ok: false, erro: 'Este usuário de login já existe' };
+      if (!u) {
+        if (!senha || senha.length < 4) return { ok: false, erro: 'Informe uma senha com no mínimo 4 caracteres' };
+        u = {
+          id: uid(),
+          nome: funcionario.nome || login,
+          login,
+          senha: hashSenha(senha),
+          papel
+        };
+        estado.usuarios.push(u);
+        registrarLog('Novo usuário (via RH)', u.nome + ' (@' + u.login + ') · ' + papelLabel(papel), 'usuario');
+      } else {
+        if (u.papel === 'admin' && papel !== 'admin') {
+          const admins = estado.usuarios.filter(x => x.papel === 'admin' && x.id !== u.id);
+          if (!admins.length) return { ok: false, erro: 'Deve existir pelo menos um administrador' };
+        }
+        u.nome = funcionario.nome || u.nome;
+        u.login = login;
+        u.papel = papel;
+        if (senha) {
+          if (senha.length < 4) return { ok: false, erro: 'A senha deve ter no mínimo 4 caracteres' };
+          u.senha = hashSenha(senha);
+        }
+        registrarLog('Editar usuário (via RH)', u.nome + ' (@' + u.login + ') · ' + papelLabel(papel), 'usuario');
+      }
+      funcionario.usuarioId = u.id;
+      return { ok: true, usuario: u };
     }
 
     function abrirModalFuncionario(id) {
@@ -15116,6 +15554,7 @@ function cancelarVendaPendente(id) {
       } else {
         try { desenharBarcodeFuncionario(); } catch (e) {}
       }
+      preencherAcessoNoModalFuncionario(f);
       document.getElementById('modal-funcionario').classList.add('show');
     }
 
@@ -15164,20 +15603,72 @@ function cancelarVendaPendente(id) {
         codigoBarras,
         foto
       };
+      // Acesso ao sistema (login) no mesmo formulário — valida antes de gravar
+      const acessoAtivo = !!(document.getElementById('func-acesso-ativo') || {}).checked;
+      const acessoLogin = ((document.getElementById('func-acesso-login') || {}).value || '').trim();
+      const acessoSenha = ((document.getElementById('func-acesso-senha') || {}).value || '');
+      const acessoPapel = ((document.getElementById('func-acesso-papel') || {}).value || 'vendedor');
+
+      let funcionarioRef = null;
       if (id) {
-        const f = getFuncionario(id);
-        if (!f) return;
-        Object.assign(f, dados);
+        funcionarioRef = getFuncionario(id);
+        if (!funcionarioRef) return;
+      } else {
+        funcionarioRef = Object.assign({ id: uid(), criadoEm: new Date().toISOString() }, dados);
+      }
+
+      // Pré-valida login sem gravar ainda
+      if (acessoAtivo) {
+        if (!podeGerenciarLoginUsuarios()) {
+          toast('Sem permissão para criar login de acesso', 'error');
+          return;
+        }
+        if (!acessoLogin) { toast('Informe o usuário (login) de acesso', 'error'); return; }
+        if (!getCargo(acessoPapel)) { toast('Selecione uma categoria de acesso válida', 'error'); return; }
+        const loginLc = acessoLogin.toLowerCase();
+        const uExist = (estado.usuarios || []).find(x => String(x.login || '').toLowerCase() === loginLc);
+        const uLig = funcionarioRef.usuarioId
+          ? (estado.usuarios || []).find(x => String(x.id) === String(funcionarioRef.usuarioId))
+          : null;
+        if (uExist && (!uLig || uExist.id !== uLig.id)) {
+          toast('Este usuário de login já existe', 'error');
+          return;
+        }
+        if (!uLig && !uExist && (!acessoSenha || acessoSenha.length < 4)) {
+          toast('Informe uma senha com no mínimo 4 caracteres', 'error');
+          return;
+        }
+        if (acessoSenha && acessoSenha.length < 4) {
+          toast('A senha deve ter no mínimo 4 caracteres', 'error');
+          return;
+        }
+      }
+
+      if (id) {
+        Object.assign(funcionarioRef, dados);
         registrarLog('Editar funcionário', nome + ' · ' + cargo + ' · CB ' + codigoBarras, 'rh');
       } else {
-        estado.funcionarios.unshift(Object.assign({ id: uid(), criadoEm: new Date().toISOString() }, dados));
+        estado.funcionarios.unshift(funcionarioRef);
         registrarLog('Novo funcionário', nome + ' · ' + cargo + ' · CB ' + codigoBarras, 'rh');
       }
+
+      if (acessoAtivo || funcionarioRef.usuarioId) {
+        const sync = sincronizarUsuarioDoFuncionario(funcionarioRef, {
+          ativo: acessoAtivo,
+          login: acessoLogin,
+          senha: acessoSenha,
+          papel: acessoPapel
+        });
+        if (!sync.ok) {
+          toast(sync.erro || 'Falha ao salvar login de acesso', 'error');
+          return;
+        }
+      }
+
       // Se status dispensa falta (férias / afastado / inativo), remove faltas abertas de hoje
       try {
         if (typeof statusDispensaFalta === 'function' && statusDispensaFalta(dados.status)) {
-          const fSalvo = id ? getFuncionario(id) : (estado.funcionarios || [])[0];
-          const key = fSalvo ? chaveFuncionarioRh(fSalvo) : '';
+          const key = funcionarioRef ? chaveFuncionarioRh(funcionarioRef) : '';
           if (key) limparFaltasAbertasFuncionario(key, hoje());
         }
       } catch (e) {}
@@ -15187,7 +15678,8 @@ function cancelarVendaPendente(id) {
       renderRhResumo();
       try { renderRhFaltas(); } catch (e) {}
       preencherSelectsRhFuncionarios();
-      toast('Funcionário salvo!', 'success');
+      try { renderUsuarios(); } catch (e) {}
+      toast(acessoAtivo ? 'Funcionário e acesso salvos!' : 'Funcionário salvo!', 'success');
     }
 
     function excluirFuncionario(id) {
