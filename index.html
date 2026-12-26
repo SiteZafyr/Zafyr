@@ -1873,6 +1873,11 @@
     }
     body.modo-demo .main { padding-top: 2.6rem; }
     body.modo-demo .sidebar { top: 2.6rem; bottom: 0; height: auto; }
+    /* Oculta "Falar com o suporte" no modo demonstração */
+    body.modo-demo .nav-btn[data-page="mensagens-dono"],
+    body.modo-demo #page-mensagens-dono {
+      display: none !important;
+    }
 
     #tela-demo-cta {
       position: fixed;
@@ -5161,6 +5166,11 @@
       // Visibilidade conforme permissão
       nav.querySelectorAll('.nav-btn[data-page]').forEach(el => {
         const page = el.dataset.page;
+        // No modo demonstração, oculta "Falar com o suporte"
+        if (page === 'mensagens-dono' && typeof modoDemo !== 'undefined' && modoDemo) {
+          el.style.display = 'none';
+          return;
+        }
         el.style.display = temPermissao(page) ? '' : 'none';
       });
     }
@@ -8246,6 +8256,10 @@
     }
 
     function abrirPaginaMensagensLoja() {
+      if (typeof modoDemo !== 'undefined' && modoDemo) {
+        toast('Suporte indisponível no modo demonstração', 'error');
+        return;
+      }
       // sempre começa na ajuda rápida (painel menor)
       const ajuda = document.getElementById('painel-ajuda-rapida');
       const chat = document.getElementById('painel-chat-dono');
