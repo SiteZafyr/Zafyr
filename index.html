@@ -1947,6 +1947,196 @@
       letter-spacing: 0.03em;
       margin: 0.75rem 0 1.1rem;
     }
+
+    /* ===== CHAT SUPORTE (moderno) ===== */
+    .chat-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 0%, rgba(14, 165, 233, 0.06), transparent 50%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(37, 99, 235, 0.05), transparent 45%),
+        #eef2f7;
+      padding: 0.85rem 0.75rem 1rem;
+      min-height: 280px;
+      max-height: min(52vh, 480px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .chat-day-sep {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0.65rem 0 0.45rem;
+    }
+    .chat-day-sep span {
+      font-size: 0.72rem;
+      font-weight: 650;
+      color: var(--text-muted);
+      background: rgba(255,255,255,0.92);
+      border: 1px solid var(--border);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      box-shadow: 0 1px 4px rgba(15, 20, 36, 0.06);
+      text-transform: capitalize;
+    }
+    .chat-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 0.4rem;
+      margin-bottom: 0.35rem;
+      animation: chatIn 0.22s ease;
+    }
+    @keyframes chatIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chat-row-me { justify-content: flex-end; }
+    .chat-row-them { justify-content: flex-start; }
+    .chat-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .chat-bubble {
+      max-width: min(88%, 380px);
+      padding: 0.55rem 0.75rem 0.4rem;
+      border-radius: 16px;
+      position: relative;
+      box-shadow: 0 1px 3px rgba(15, 20, 36, 0.07);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .chat-bubble-them {
+      background: #ffffff;
+      border: 1px solid rgba(226, 229, 237, 0.95);
+      border-bottom-left-radius: 5px;
+    }
+    .chat-bubble-me {
+      background: linear-gradient(145deg, #0ea5e9, #2563eb);
+      color: #fff;
+      border: none;
+      border-bottom-right-radius: 5px;
+    }
+    .chat-bubble-author {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #0369a1;
+      margin-bottom: 0.15rem;
+    }
+    .chat-bubble-me .chat-bubble-author { color: rgba(255,255,255,0.9); }
+    .chat-bubble-text {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .chat-bubble-img {
+      margin-top: 0.35rem;
+    }
+    .chat-bubble-img img {
+      max-width: min(100%, 280px);
+      border-radius: 12px;
+      display: block;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .chat-bubble-meta {
+      font-size: 0.68rem;
+      margin-top: 0.25rem;
+      text-align: right;
+      opacity: 0.72;
+      font-weight: 500;
+    }
+    .chat-bubble-me .chat-bubble-meta { color: rgba(255,255,255,0.88); opacity: 1; }
+    .chat-bubble-actions {
+      display: flex;
+      gap: 0.25rem;
+      margin-top: 0.3rem;
+      opacity: 0.55;
+      transition: opacity 0.15s;
+    }
+    .chat-row:hover .chat-bubble-actions { opacity: 1; }
+    .chat-act-btn {
+      background: rgba(0,0,0,0.06);
+      border: none;
+      border-radius: 8px;
+      padding: 0.15rem 0.4rem;
+      cursor: pointer;
+      font-size: 0.78rem;
+      line-height: 1.2;
+    }
+    .chat-bubble-me .chat-act-btn { background: rgba(255,255,255,0.2); color: #fff; }
+    .chat-act-del:hover { filter: brightness(1.1); }
+    .chat-composer {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: nowrap;
+      align-items: flex-end;
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 0.45rem 0.5rem;
+      box-shadow: 0 2px 10px rgba(26, 37, 68, 0.05);
+    }
+    .chat-composer textarea {
+      flex: 1;
+      min-width: 0;
+      border: none !important;
+      background: transparent !important;
+      box-shadow: none !important;
+      resize: none;
+      min-height: 42px;
+      max-height: 120px;
+      padding: 0.45rem 0.35rem !important;
+      font-size: 0.92rem;
+      font-family: inherit;
+      line-height: 1.4;
+    }
+    .chat-composer textarea:focus { outline: none; }
+    .chat-composer .btn { border-radius: 12px; min-height: 40px; }
+    .chat-empty {
+      text-align: center;
+      padding: 2.2rem 1rem;
+      color: var(--text-muted);
+    }
+    .chat-empty .icon { font-size: 2.4rem; margin-bottom: 0.4rem; }
+    .chat-empty p { font-size: 0.88rem; line-height: 1.5; max-width: 280px; margin: 0 auto; }
+    #painel-chat-dono {
+      max-width: 720px !important;
+    }
+    #painel-chat-dono .panel-header h3 {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .chat-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+      display: inline-block;
+    }
+    @media (max-width: 768px) {
+      .chat-thread {
+        min-height: 220px;
+        max-height: min(48vh, 420px);
+        border-radius: 14px;
+        padding: 0.7rem 0.55rem 0.85rem;
+      }
+      .chat-bubble { max-width: 92%; font-size: 0.88rem; }
+      .chat-composer { border-radius: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -2516,10 +2706,10 @@
                 <div id="dono-msg-header" class="dono-msg-header">
                   Selecione uma empresa à esquerda
                 </div>
-                <div id="dono-msg-thread" class="dono-msg-thread"></div>
+                <div id="dono-msg-thread" class="dono-msg-thread chat-thread"></div>
                 <div id="dono-msg-composer" class="dono-msg-composer" style="display:none;">
                   <div class="dono-msg-composer-row">
-                    <textarea id="dono-msg-texto" rows="2" placeholder="Responder…"></textarea>
+                    <textarea id="dono-msg-texto" rows="1" placeholder="Responder…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviarMensagemDono();}"></textarea>
                     <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">
                       📷
                       <input type="file" id="dono-msg-img" accept="image/*" style="display:none;" onchange="previewMsgImagem('dono')" />
@@ -4032,27 +4222,27 @@
         </div>
 
         <!-- Chat completo (só ao pedir) -->
-        <div class="panel hidden" id="painel-chat-dono" style="max-width:640px;margin:0 auto;">
+        <div class="panel hidden" id="painel-chat-dono" style="max-width:720px;margin:0 auto;">
           <div class="panel-header">
-            <h3>💬 Conversa com o suporte</h3>
+            <h3><span class="chat-status-dot" aria-hidden="true"></span> Suporte Zafyr</h3>
             <div class="btn-group">
-              <button type="button" class="btn btn-sm btn-secondary" onclick="voltarAjudaRapida()">← Voltar à ajuda</button>
-              <button type="button" class="btn btn-sm btn-secondary" onclick="renderMensagensLoja()">🔄 Atualizar</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="voltarAjudaRapida()">← Ajuda</button>
+              <button type="button" class="btn btn-sm btn-secondary" onclick="renderMensagensLoja()">🔄</button>
             </div>
           </div>
-          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.65rem;">
-            Envie texto ou imagem. O dono responde por aqui.
+          <p style="font-size:0.82rem;color:var(--text-muted);margin-bottom:0.65rem;line-height:1.45;">
+            Conversa em tempo real com o suporte. Envie texto ou foto.
           </p>
-          <div id="loja-msg-thread" style="border:1px solid var(--border);border-radius:12px;background:#f0f2f7;padding:0.75rem;min-height:200px;max-height:320px;overflow:auto;margin-bottom:0.65rem;"></div>
-          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;align-items:flex-end;">
-            <textarea id="loja-msg-texto" rows="2" placeholder="Escreva sua mensagem…" style="flex:1;min-width:160px;padding:0.5rem 0.65rem;border:1.5px solid var(--border);border-radius:10px;font-size:0.88rem;"></textarea>
-            <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">
+          <div id="loja-msg-thread" class="chat-thread"></div>
+          <div id="loja-msg-img-preview" style="margin:0.45rem 0 0.25rem;"></div>
+          <div class="chat-composer" style="margin-top:0.55rem;">
+            <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;flex-shrink:0;" title="Anexar imagem">
               📷
               <input type="file" id="loja-msg-img" accept="image/*" style="display:none;" onchange="previewMsgImagem('loja')" />
             </label>
-            <button type="button" class="btn btn-primary btn-sm" onclick="enviarMensagemLoja()">Enviar</button>
+            <textarea id="loja-msg-texto" rows="1" placeholder="Mensagem…" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();enviarMensagemLoja();}"></textarea>
+            <button type="button" class="btn btn-primary btn-sm" style="flex-shrink:0;" onclick="enviarMensagemLoja()">Enviar</button>
           </div>
-          <div id="loja-msg-img-preview" style="margin-top:0.4rem;"></div>
         </div>
       </section>
 
@@ -5702,9 +5892,12 @@
       if (!isAdmin()) { toast('Apenas administradores', 'error'); return; }
       const prev = obterPersonalizacao();
       const ativo = !!(document.getElementById('pers-item-avulso-venda') || {}).checked;
-      estado.personalizacao = Object.assign({}, prev, { itemAvulsoVenda: ativo });
+      if (!estado.personalizacao || typeof estado.personalizacao !== 'object') {
+        estado.personalizacao = personalizacaoPadrao();
+      }
+      estado.personalizacao = Object.assign({}, prev, estado.personalizacao, { itemAvulsoVenda: ativo });
       registrarLog('Configurou item avulso na venda', ativo ? 'ativado' : 'desativado', 'usuario');
-      salvar();
+      salvar(true);
       atualizarUiItemAvulso();
       toast(ativo ? 'Item avulso liberado na Nova Venda.' : 'Item avulso desativado.', 'success');
     }
@@ -7597,7 +7790,8 @@
           pixBeneficiario: op.pixBeneficiario != null ? String(op.pixBeneficiario) : '',
           barcodeCadastro: op.barcodeCadastro === true,
           barcodeVenda: op.barcodeVenda === true,
-          barcodeMovimentacao: op.barcodeMovimentacao === true
+          barcodeMovimentacao: op.barcodeMovimentacao === true,
+          itemAvulsoVenda: op.itemAvulsoVenda === true
         };
       }
       if (!Array.isArray(e.modulosAtivos)) e.modulosAtivos = PERMISSOES_APP.map(p => p.id);
@@ -7808,6 +8002,18 @@
               salvandoRemoto = false;
               setSyncStatus('ok', 'Dados recuperados');
             } else {
+              try {
+                const lp = localBackup && localBackup.personalizacao;
+                const rp = remoto && remoto.personalizacao;
+                if (lp && typeof lp === 'object') {
+                  remoto.personalizacao = Object.assign({}, rp || {}, {
+                    itemAvulsoVenda: (rp && rp.itemAvulsoVenda === true) || lp.itemAvulsoVenda === true,
+                    barcodeCadastro: (rp && rp.barcodeCadastro === true) || lp.barcodeCadastro === true,
+                    barcodeVenda: (rp && rp.barcodeVenda === true) || lp.barcodeVenda === true,
+                    barcodeMovimentacao: (rp && rp.barcodeMovimentacao === true) || lp.barcodeMovimentacao === true
+                  });
+                }
+              } catch (e) {}
               estado = remoto;
               try { localStorage.setItem(storageKey(codigo), JSON.stringify(estado)); } catch (e) {}
               setSyncStatus('ok', 'Sincronizado');
@@ -8082,29 +8288,82 @@
       return m.autorNome === usuarioAtual.nome || m.autorId === usuarioAtual.id;
     }
 
+    function formatarHoraMsg(ts) {
+      if (!ts) return '';
+      const d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return '';
+      const agora = new Date();
+      const diffMs = agora - d;
+      const diffMin = Math.floor(diffMs / 60000);
+      const diffH = Math.floor(diffMs / 3600000);
+      const mesmoDia = d.toDateString() === agora.toDateString();
+      const ontem = new Date(agora); ontem.setDate(agora.getDate() - 1);
+      const hora = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+      if (diffMin < 1) return 'agora';
+      if (diffMin < 60) return 'há ' + diffMin + ' min';
+      if (mesmoDia) return hora;
+      if (d.toDateString() === ontem.toDateString()) return 'ontem ' + hora;
+      if (diffH < 24 * 7) {
+        const diaSem = d.toLocaleDateString('pt-BR', { weekday: 'short' });
+        return diaSem + ' ' + hora;
+      }
+      return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ' + hora;
+    }
+
+    function formatarDiaSeparadorMsg(ts) {
+      if (!ts) return '';
+      const d = new Date(Number(ts));
+      if (isNaN(d.getTime())) return '';
+      const agora = new Date();
+      if (d.toDateString() === agora.toDateString()) return 'Hoje';
+      const ontem = new Date(agora); ontem.setDate(agora.getDate() - 1);
+      if (d.toDateString() === ontem.toDateString()) return 'Ontem';
+      return d.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' });
+    }
+
+    function htmlSeparadorDiaMsg(ts) {
+      const label = formatarDiaSeparadorMsg(ts);
+      if (!label) return '';
+      return `<div class="chat-day-sep" data-dia="${label}"><span>${label}</span></div>`;
+    }
+
     function htmlBolhaMsg(m, contexto) {
       const deCliente = m.de === 'cliente' || m.de === 'loja';
-      const lado = deCliente ? 'flex-start' : 'flex-end';
-      const bg = deCliente ? '#fff' : '#dbeafe';
-      const border = deCliente ? 'var(--border)' : '#93c5fd';
-      const quando = m.criadoEm ? new Date(Number(m.criadoEm)).toLocaleString('pt-BR') : '';
+      // No painel da loja: mensagens da loja à direita; no painel do dono: mensagens do dono à direita
+      const souEu = (contexto === 'loja') ? deCliente : !deCliente;
+      const lado = souEu ? 'flex-end' : 'flex-start';
+      const quando = formatarHoraMsg(m.criadoEm);
+      const quandoFull = m.criadoEm ? new Date(Number(m.criadoEm)).toLocaleString('pt-BR') : '';
       const editado = m.editadoEm ? ' · editada' : '';
-      const img = m.imagem ? `<div style="margin-top:0.35rem;"><img src="${m.imagem}" alt="anexo" style="max-width:min(100%,260px);border-radius:8px;display:block;cursor:pointer;" onclick="window.open(this.src,'_blank')" /></div>` : '';
-      const texto = m.texto ? `<div style="white-space:pre-wrap;word-break:break-word;">${String(m.texto).replace(/</g,'&lt;')}</div>` : '';
+      const autor = m.autorNome || (deCliente ? 'Loja' : 'Suporte');
+      const iniciais = String(autor).trim().split(/\s+/).slice(0, 2).map(function (p) { return p.charAt(0).toUpperCase(); }).join('') || '?';
+      const img = m.imagem
+        ? `<div class="chat-bubble-img"><img src="${m.imagem}" alt="anexo" onclick="window.open(this.src,'_blank')" /></div>`
+        : '';
+      const texto = m.texto
+        ? `<div class="chat-bubble-text">${String(m.texto).replace(/</g, '&lt;')}</div>`
+        : '';
       let acoes = '';
       if (podeEditarOuExcluirMsg(m)) {
-        acoes = `<div style="margin-top:0.35rem;display:flex;gap:0.35rem;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm btn-secondary" style="min-height:28px;padding:0.15rem 0.45rem;font-size:0.72rem;" onclick="editarMensagemChat('${m.id}')">✏️ Editar</button>
-          <button type="button" class="btn btn-sm btn-danger" style="min-height:28px;padding:0.15rem 0.45rem;font-size:0.72rem;" onclick="excluirMensagemChat('${m.id}')">🗑️ Excluir</button>
+        acoes = `<div class="chat-bubble-actions">
+          <button type="button" class="chat-act-btn" title="Editar" onclick="editarMensagemChat('${m.id}')">✏️</button>
+          <button type="button" class="chat-act-btn chat-act-del" title="Excluir" onclick="excluirMensagemChat('${m.id}')">🗑️</button>
         </div>`;
       }
-      return `<div style="display:flex;justify-content:${lado};margin-bottom:0.55rem;" data-msg-id="${m.id}">
-        <div style="max-width:min(92%,360px);background:${bg};border:1px solid ${border};border-radius:12px;padding:0.55rem 0.7rem;box-shadow:0 1px 2px rgba(0,0,0,.04);">
-          <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.2rem;">${deCliente ? '🏪 ' : '👑 '}${m.autorNome || (deCliente ? 'Loja' : 'Dono')} · ${quando}${editado}</div>
-          ${texto}${img}${acoes}
+      const avatar = souEu
+        ? ''
+        : `<div class="chat-avatar" title="${autor.replace(/"/g, '&quot;')}">${deCliente ? '🏪' : '🎧'}</div>`;
+      return `<div class="chat-row ${souEu ? 'chat-row-me' : 'chat-row-them'}" data-msg-id="${m.id}">
+        ${avatar}
+        <div class="chat-bubble ${souEu ? 'chat-bubble-me' : 'chat-bubble-them'}">
+          ${souEu ? '' : `<div class="chat-bubble-author">${autor}</div>`}
+          ${texto}${img}
+          <div class="chat-bubble-meta" title="${quandoFull}">${quando}${editado}${souEu ? ' ✓' : ''}</div>
+          ${acoes}
         </div>
       </div>`;
     }
+
 
     async function excluirMensagemChat(id) {
       if (!id || !confirm('Excluir esta mensagem?')) return;
@@ -8365,6 +8624,24 @@
       }
     }
 
+
+    function htmlThreadMensagens(lista, contexto) {
+      if (!lista || !lista.length) {
+        return '<div class="chat-empty"><div class="icon">💬</div><p>Nenhuma mensagem ainda.<br>Envie a primeira para iniciar a conversa.</p></div>';
+      }
+      let html = '';
+      let ultimoDia = '';
+      lista.forEach(function (m) {
+        const dia = formatarDiaSeparadorMsg(m.criadoEm);
+        if (dia && dia !== ultimoDia) {
+          html += htmlSeparadorDiaMsg(m.criadoEm);
+          ultimoDia = dia;
+        }
+        html += htmlBolhaMsg(m, contexto);
+      });
+      return html;
+    }
+
     async function renderMensagensLoja(platOpt, fromListener) {
       const thread = document.getElementById('loja-msg-thread');
       if (!thread) return;
@@ -8397,9 +8674,9 @@
                <button type="button" class="btn btn-sm btn-secondary" onclick="fecharConversaMsg()">📁 Fechar conversa</button>
              </div>`;
         if (!lista.length) {
-          thread.innerHTML = statusHtml + '<div class="empty"><div class="icon">💬</div>Nenhuma mensagem ainda. Envie a primeira!</div>';
+          thread.innerHTML = statusHtml + htmlThreadMensagens([], 'loja');
         } else {
-          thread.innerHTML = statusHtml + lista.map(m => htmlBolhaMsg(m, 'loja')).join('');
+          thread.innerHTML = statusHtml + htmlThreadMensagens(lista, 'loja');
           thread.scrollTop = thread.scrollHeight;
         }
         atualizarBadgeMsgLoja(plat);
@@ -8534,9 +8811,7 @@
                 mudou = true;
               }
             });
-            thread.innerHTML = msgs.length
-              ? msgs.map(m => htmlBolhaMsg(m, 'dono')).join('')
-              : '<div class="empty">Sem mensagens nesta conversa.</div>';
+            thread.innerHTML = htmlThreadMensagens(msgs, 'dono');
             thread.scrollTop = thread.scrollHeight;
             if (mudou) {
               _msgSkipListener = true;
